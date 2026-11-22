@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Landing from "@/components/landing/Landing";
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://shapecrate.vercel.app";
+
 export const metadata: Metadata = {
   title: {
     absolute:
@@ -45,6 +48,22 @@ export const metadata: Metadata = {
     description:
       "Shapecrate is a free, open-source library of modern HTML, CSS, and Tailwind UI components. Zero dependencies, no npm installs, 100% copy-paste ready.",
     url: "/",
+    images: [
+      {
+        url: `${siteUrl}/opengraph-image.png`,
+        width: 1200,
+        height: 630,
+        alt: "Shapecrate — Free Copy-Paste HTML, CSS & Tailwind UI Components",
+        type: "image/png",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Shapecrate — Free Copy-Paste HTML, CSS & Tailwind UI Components",
+    description:
+      "Shapecrate is a free, open-source library of modern HTML, CSS, and Tailwind UI components. Zero dependencies, no npm installs, 100% copy-paste ready.",
+    images: [`${siteUrl}/twitter-image.png`],
   },
 };
 

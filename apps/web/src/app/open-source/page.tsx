@@ -63,12 +63,22 @@ export const metadata: Metadata = {
     description:
       "Shapecrate is 100% open source under the MIT license. Read our roadmap, propose features, and contribute your own components on GitHub.",
     url: "/open-source",
+    images: [
+      {
+        url: `${siteUrl}/opengraph-image.png`,
+        width: 1200,
+        height: 630,
+        alt: "Shapecrate — Open Source UI Library",
+        type: "image/png",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Open Source UI Library & Contribution Guide | Shapecrate",
     description:
       "Shapecrate is 100% open source under the MIT license. Read our roadmap and contribute components on GitHub.",
+    images: [`${siteUrl}/twitter-image.png`],
   },
 };
 

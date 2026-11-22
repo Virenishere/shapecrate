@@ -9,6 +9,10 @@
 </p>
 
 <p align="center">
+  <img src="apps/web/public/opengraph-image.png" alt="Shapecrate — Free HTML, CSS & Tailwind UI Components" width="100%" />
+</p>
+
+<p align="center">
   <a href="https://shapecrate.vercel.app"><strong>🌐 Visit shapecrate.vercel.app »</strong></a>
   <br />
   <br />

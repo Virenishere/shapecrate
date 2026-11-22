@@ -36,6 +36,7 @@ const siteWideJsonLd = {
       alternateName: ["Shape Crate", "Shapecrate UI", "Shapecrate Components"],
       description:
         "Free, copy-paste building blocks made with plain HTML and CSS for modern web apps. Zero dependencies, no npm installs.",
+      image: `${siteUrl}/opengraph-image.png`,
     },
     {
       "@type": "Organization",
@@ -44,6 +45,7 @@ const siteWideJsonLd = {
       alternateName: ["Shape Crate", "Shapecrate UI"],
       url: siteUrl,
       logo: `${siteUrl}/icon.svg`,
+      image: `${siteUrl}/opengraph-image.png`,
       sameAs: ["https://github.com/Virenishere/shapecrate"],
     },
   ],
@@ -99,7 +101,7 @@ export const metadata: Metadata = {
       "Free, copy-paste building blocks made with plain HTML and CSS for modern web apps. Zero dependencies, no npm installs.",
     images: [
       {
-        url: `${siteUrl}/opengraph-image`,
+        url: `${siteUrl}/opengraph-image.png`,
         width: 1200,
         height: 630,
         alt: "Shapecrate — Free HTML, CSS & Tailwind UI Components",
@@ -112,7 +114,7 @@ export const metadata: Metadata = {
     title: "Shapecrate — Free HTML, CSS & Tailwind UI Components",
     description:
       "Free, copy-paste building blocks made with plain HTML and CSS for modern web apps. Zero dependencies, no npm installs.",
-    images: [`${siteUrl}/twitter-image`],
+    images: [`${siteUrl}/twitter-image.png`],
     creator: "@Virenishere",
   },
   robots: {

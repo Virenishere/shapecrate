@@ -63,7 +63,25 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/opengraph-image.png",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
+          },
+        ],
+      },
+      {
         source: "/twitter-image",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
+          },
+        ],
+      },
+      {
+        source: "/twitter-image.png",
         headers: [
           {
             key: "X-Robots-Tag",

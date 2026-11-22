@@ -74,12 +74,22 @@ export const metadata: Metadata = {
     description:
       "Learn how to integrate Shapecrate components into React, Next.js, Vue, or static HTML. Zero build step, responsive mobile-first styling, and pure web standards.",
     url: "/docs",
+    images: [
+      {
+        url: `${siteUrl}/opengraph-image.png`,
+        width: 1200,
+        height: 630,
+        alt: "Shapecrate Documentation & Integration Guide",
+        type: "image/png",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Documentation & Usage Guide | Shapecrate",
     description:
       "Learn how to integrate Shapecrate components into React, Next.js, Vue, or static HTML.",
+    images: [`${siteUrl}/twitter-image.png`],
   },
 };
 

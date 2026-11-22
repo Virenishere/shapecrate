@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Component from "@/components/preview/Component";
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://shapecrate.vercel.app";
+
 export const metadata: Metadata = {
   title: "Explore UI Components — Free HTML & CSS Building Blocks",
   description:
@@ -39,12 +42,22 @@ export const metadata: Metadata = {
     description:
       "Browse modern, lightweight UI components including action buttons, aurora gradients, background patterns, and cards. Copy clean HTML and CSS instantly.",
     url: "/components",
+    images: [
+      {
+        url: `${siteUrl}/opengraph-image.png`,
+        width: 1200,
+        height: 630,
+        alt: "Shapecrate — Explore UI Components",
+        type: "image/png",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Explore UI Components — Free HTML & CSS Building Blocks | Shapecrate",
     description:
       "Browse modern, lightweight UI components including action buttons, aurora gradients, background patterns, and cards.",
+    images: [`${siteUrl}/twitter-image.png`],
   },
 };
 
