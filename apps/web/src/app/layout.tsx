@@ -114,7 +114,7 @@ export const metadata: Metadata = {
     title: "Shapecrate — Free HTML, CSS & Tailwind UI Components",
     description:
       "Free, copy-paste building blocks made with plain HTML and CSS for modern web apps. Zero dependencies, no npm installs.",
-    images: [`${siteUrl}/twitter-image.png`],
+    images: [`${siteUrl}/opengraph-image.png`],
     creator: "@Virenishere",
   },
   robots: {

@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     title: "Explore UI Components — Free HTML & CSS Building Blocks | Shapecrate",
     description:
       "Browse modern, lightweight UI components including action buttons, aurora gradients, background patterns, and cards.",
-    images: [`${siteUrl}/twitter-image.png`],
+    images: [`${siteUrl}/opengraph-image.png`],
   },
 };
 

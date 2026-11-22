@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     title: "Shapecrate — Free Copy-Paste HTML, CSS & Tailwind UI Components",
     description:
       "Shapecrate is a free, open-source library of modern HTML, CSS, and Tailwind UI components. Zero dependencies, no npm installs, 100% copy-paste ready.",
-    images: [`${siteUrl}/twitter-image.png`],
+    images: [`${siteUrl}/opengraph-image.png`],
   },
 };
 
