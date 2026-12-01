@@ -24,6 +24,56 @@ interface ComponentDetailProps {
   onSelectRelated?: (item: ComponentItem) => void;
 }
 
+interface BackgroundPatternConfig {
+  backgroundImage: string;
+  backgroundSize?: string;
+  maskImage?: string;
+  glowBackground?: string;
+}
+
+function getBackgroundPattern(id: string, accentColor: string): BackgroundPatternConfig {
+  const line = `color-mix(in srgb, ${accentColor} 24%, transparent)`;
+  const lineSoft = `color-mix(in srgb, ${accentColor} 11%, transparent)`;
+  const dot = `color-mix(in srgb, ${accentColor} 38%, transparent)`;
+  const stripe = `color-mix(in srgb, ${accentColor} 18%, transparent)`;
+
+  switch (id) {
+    case "dot-matrix":
+      return {
+        backgroundImage: `radial-gradient(circle, ${dot} 1.25px, transparent 1.25px)`,
+        backgroundSize: "20px 20px",
+      };
+    case "spotlight-grid":
+      return {
+        backgroundImage: `linear-gradient(to right, ${line} 1px, transparent 1px), linear-gradient(to bottom, ${line} 1px, transparent 1px)`,
+        backgroundSize: "28px 28px",
+        maskImage: "radial-gradient(ellipse 75% 65% at 50% 35%, #000 35%, transparent 100%)",
+        glowBackground: `radial-gradient(circle at 50% 0%, color-mix(in srgb, ${accentColor} 22%, transparent) 0%, transparent 60%)`,
+      };
+    case "cross-grid":
+      return {
+        backgroundImage: `linear-gradient(to right, ${line} 1px, transparent 1px), linear-gradient(to bottom, ${line} 1px, transparent 1px), linear-gradient(to right, ${lineSoft} 1px, transparent 1px), linear-gradient(to bottom, ${lineSoft} 1px, transparent 1px)`,
+        backgroundSize: "80px 80px, 80px 80px, 20px 20px, 20px 20px",
+      };
+    case "diagonal-stripes":
+      return {
+        backgroundImage: `repeating-linear-gradient(-45deg, ${stripe} 0px, ${stripe} 1px, transparent 1px, transparent 12px)`,
+      };
+    case "radial-dots":
+      return {
+        backgroundImage: `radial-gradient(circle, ${dot} 1.5px, transparent 1.5px)`,
+        backgroundSize: "18px 18px",
+        maskImage: "radial-gradient(ellipse 70% 70% at 50% 50%, #000 35%, transparent 100%)",
+      };
+    case "soft-grid":
+    default:
+      return {
+        backgroundImage: `linear-gradient(to right, ${line} 1px, transparent 1px), linear-gradient(to bottom, ${line} 1px, transparent 1px)`,
+        backgroundSize: "24px 24px",
+      };
+  }
+}
+
 export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailProps) {
   const item =
     propItem ||
@@ -47,9 +97,9 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
       : item?.id === "radial-spotlight"
       ? "rgba(147, 130, 245, 0.75)"
       : item?.category === "backgrounds"
-      ? "#dfe2de"
+      ? "#625de8"
       : "#a7f3d0";
-  const defaultRadius = isButton ? 12 : 19;
+  const defaultRadius = isButton ? 12 : 24;
 
   const [accentColor, setAccentColor] = useState(defaultColor);
   const [cornerRadius, setCornerRadius] = useState(defaultRadius);
@@ -375,14 +425,49 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
   transform: scale(0.98);
 }`
     : item.category === "backgrounds"
-    ? `.${item.id} {
-  min-height: 320px;
-  background-image:
-    linear-gradient(to right, ${accentColor} 1px, transparent 1px),
-    linear-gradient(to bottom, ${accentColor} 1px, transparent 1px);
-  background-size: 24px 24px;
-  border-radius: ${cornerRadius}px;
-}`
+    ? (() => {
+        const bg = getBackgroundPattern(item.id, accentColor);
+        const lines = [
+          `.${item.id} {`,
+          `  position: relative;`,
+          `  min-height: 320px;`,
+          `  border-radius: ${cornerRadius}px;`,
+          `  background-color: #fbfbfa;`,
+          !bg.maskImage ? `  background-image: ${bg.backgroundImage};` : "",
+          !bg.maskImage && bg.backgroundSize ? `  background-size: ${bg.backgroundSize};` : "",
+          `  overflow: hidden;`,
+          `}`,
+        ].filter(Boolean);
+
+        if (bg.maskImage) {
+          lines.push(
+            ``,
+            `.${item.id}::before {`,
+            `  content: "";`,
+            `  position: absolute;`,
+            `  inset: 0;`,
+            `  pointer-events: none;`,
+            `  background-image: ${bg.backgroundImage};`,
+            bg.backgroundSize ? `  background-size: ${bg.backgroundSize};` : "",
+            `  mask-image: ${bg.maskImage};`,
+            `  -webkit-mask-image: ${bg.maskImage};`,
+            `}`
+          );
+        }
+        if (bg.glowBackground) {
+          lines.push(
+            ``,
+            `.${item.id}::after {`,
+            `  content: "";`,
+            `  position: absolute;`,
+            `  inset: 0;`,
+            `  pointer-events: none;`,
+            `  background: ${bg.glowBackground};`,
+            `}`
+          );
+        }
+        return lines.filter((l) => l !== undefined).join("\n");
+      })()
     : item.id === "radial-spotlight"
     ? `.${item.id} {
   min-height: 320px;
@@ -615,13 +700,59 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
   </svg>
 </button>`
     : item.category === "backgrounds"
-    ? `<!-- HTML + Tailwind CSS -->
+    ? (() => {
+        const bg = getBackgroundPattern(item.id, accentColor);
+        if (bg.maskImage) {
+          const maskStyle = [
+            `background-image: ${bg.backgroundImage};`,
+            bg.backgroundSize ? `background-size: ${bg.backgroundSize};` : "",
+            `mask-image: ${bg.maskImage};`,
+            `-webkit-mask-image: ${bg.maskImage};`,
+          ]
+            .filter(Boolean)
+            .join(" ");
+
+          return `<!-- HTML + Tailwind CSS -->
 <div
-  class="relative min-h-[320px] w-full overflow-hidden"
-  style="border-radius: ${cornerRadius}px; background-image: linear-gradient(to right, ${accentColor} 1px, transparent 1px), linear-gradient(to bottom, ${accentColor} 1px, transparent 1px); background-size: 24px 24px;"
+  class="relative min-h-[320px] w-full overflow-hidden bg-[#fbfbfa] dark:bg-[#111312]"
+  style="border-radius: ${cornerRadius}px;"
+>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0"
+    style="${maskStyle}"
+  ></div>${
+    bg.glowBackground
+      ? `
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0"
+    style="background: ${bg.glowBackground};"
+  ></div>`
+      : ""
+  }
+  <div class="relative z-10">
+    <!-- Content goes here -->
+  </div>
+</div>`;
+        }
+
+        const inlineStyle = [
+          `border-radius: ${cornerRadius}px;`,
+          `background-image: ${bg.backgroundImage};`,
+          bg.backgroundSize ? `background-size: ${bg.backgroundSize};` : "",
+        ]
+          .filter(Boolean)
+          .join(" ");
+
+        return `<!-- HTML + Tailwind CSS -->
+<div
+  class="relative min-h-[320px] w-full overflow-hidden bg-[#fbfbfa] dark:bg-[#111312]"
+  style="${inlineStyle}"
 >
   <!-- Content goes here -->
-</div>`
+</div>`;
+      })()
     : item.id === "radial-spotlight"
     ? `<!-- HTML + Tailwind CSS -->
 <div
@@ -977,13 +1108,38 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
             </svg>
           </button>
         ) : item.category === "backgrounds" ? (
-          <div
-            className="absolute inset-0 w-full h-full"
-            style={{
-              backgroundImage: `linear-gradient(to right, ${accentColor} 1px, transparent 1px), linear-gradient(to bottom, ${accentColor} 1px, transparent 1px)`,
-              backgroundSize: "24px 24px",
-            }}
-          />
+          (() => {
+            const bg = getBackgroundPattern(item.id, accentColor);
+            return (
+              <div className="relative flex h-full min-h-[380px] sm:min-h-[460px] w-full items-center justify-center bg-[#fbfbfa] dark:bg-[#111312] transition-colors">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    backgroundImage: bg.backgroundImage,
+                    backgroundSize: bg.backgroundSize,
+                    maskImage: bg.maskImage,
+                    WebkitMaskImage: bg.maskImage,
+                  }}
+                />
+                {bg.glowBackground ? (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0"
+                    style={{ background: bg.glowBackground }}
+                  />
+                ) : null}
+                <div className="relative z-10 flex flex-col items-center gap-2 rounded-2xl border border-(--line) bg-(--surface)/85 px-5 py-3 text-center backdrop-blur-md shadow-xs">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-(--accent)">
+                    {item.title}
+                  </span>
+                  <p className="text-xs text-(--ink-2)">
+                    Drop your hero, card, or section content right on top.
+                  </p>
+                </div>
+              </div>
+            );
+          })()
         ) : item.id === "radial-spotlight" ? (
           <div
             className="absolute inset-0 w-full h-full flex items-center justify-center bg-[#fbfbfa]"

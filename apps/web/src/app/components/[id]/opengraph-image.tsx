@@ -37,7 +37,13 @@ export default async function Image({
 
   // Visual preview element depending on component category or id
   const isButton = item?.category === "buttons";
-  const isGrid = item?.id === "soft-grid";
+  const isBackground = item?.category === "backgrounds";
+  const isDotMatrix = item?.id === "dot-matrix" || item?.id === "radial-dots";
+  const isStripes = item?.id === "diagonal-stripes";
+  const isGrid =
+    item?.id === "soft-grid" ||
+    item?.id === "spotlight-grid" ||
+    item?.id === "cross-grid";
   const isSpotlight = item?.id === "radial-spotlight";
 
   return new ImageResponse(
@@ -191,15 +197,23 @@ export default async function Image({
               height: "280px",
               borderRadius: "20px",
               border: "1px solid rgba(255, 255, 255, 0.12)",
-              backgroundColor: isGrid || isSpotlight ? "#fbfbfa" : "#1a1d1b",
+              backgroundColor: isBackground || isSpotlight ? "#fbfbfa" : "#1a1d1b",
               backgroundImage: isGrid
                 ? "linear-gradient(to right, rgba(99, 102, 241, 0.28) 1px, transparent 1px), linear-gradient(to bottom, rgba(99, 102, 241, 0.28) 1px, transparent 1px)"
+                : isDotMatrix
+                ? "radial-gradient(circle, rgba(98, 93, 232, 0.45) 1.5px, transparent 1.5px)"
+                : isStripes
+                ? "repeating-linear-gradient(-45deg, rgba(98, 93, 232, 0.22) 0px, rgba(98, 93, 232, 0.22) 1px, transparent 1px, transparent 12px)"
                 : isSpotlight
                 ? "radial-gradient(circle at 50% 50%, rgba(147, 130, 245, 0.75) 0%, rgba(167, 139, 250, 0.4) 30%, rgba(98, 93, 232, 0.15) 50%, transparent 70%)"
                 : isButton
                 ? "radial-gradient(circle at 50% 50%, rgba(98, 93, 232, 0.15) 0%, transparent 60%)"
                 : "radial-gradient(circle at 15% 25%, rgba(52, 211, 153, 0.55) 0%, transparent 48%), radial-gradient(circle at 85% 25%, rgba(96, 165, 250, 0.55) 0%, transparent 48%), radial-gradient(circle at 50% 85%, rgba(167, 139, 250, 0.45) 0%, transparent 55%)",
-              backgroundSize: isGrid ? "24px 24px" : "auto",
+              backgroundSize: isGrid
+                ? "24px 24px"
+                : isDotMatrix
+                ? "20px 20px"
+                : "auto",
               overflow: "hidden",
               position: "relative",
               boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.5)",

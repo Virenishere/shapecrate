@@ -2,7 +2,20 @@ export * from "./types";
 
 export { auroraGradient, AuroraGradientPreview } from "./elements/gradients/aurora-gradient";
 export { radialSpotlight, RadialSpotlightPreview } from "./elements/gradients/radial-spotlight";
-export { softGrid, SoftGridPreview } from "./elements/backgrounds/soft-grid";
+export { softGrid, SoftGridPreview, SoftGrid } from "./elements/backgrounds/soft-grid";
+export { dotMatrix, DotMatrixPreview, DotMatrix } from "./elements/backgrounds/dot-matrix";
+export {
+  spotlightGrid,
+  SpotlightGridPreview,
+  SpotlightGrid,
+} from "./elements/backgrounds/spotlight-grid";
+export { crossGrid, CrossGridPreview, CrossGrid } from "./elements/backgrounds/cross-grid";
+export {
+  diagonalStripes,
+  DiagonalStripesPreview,
+  DiagonalStripes,
+} from "./elements/backgrounds/diagonal-stripes";
+export { radialDots, RadialDotsPreview, RadialDots } from "./elements/backgrounds/radial-dots";
 export { simpleButton, SimpleButtonPreview } from "./elements/buttons/simple-button";
 export {
   popoverButton,
@@ -31,6 +44,11 @@ export {
 import { auroraGradient } from "./elements/gradients/aurora-gradient";
 import { radialSpotlight } from "./elements/gradients/radial-spotlight";
 import { softGrid } from "./elements/backgrounds/soft-grid";
+import { dotMatrix } from "./elements/backgrounds/dot-matrix";
+import { spotlightGrid } from "./elements/backgrounds/spotlight-grid";
+import { crossGrid } from "./elements/backgrounds/cross-grid";
+import { diagonalStripes } from "./elements/backgrounds/diagonal-stripes";
+import { radialDots } from "./elements/backgrounds/radial-dots";
 import { simpleButton } from "./elements/buttons/simple-button";
 import { popoverButton } from "./elements/buttons/popup-button";
 import { shimmerButton } from "./elements/buttons/shimmer-button";
@@ -44,7 +62,12 @@ export const componentsRegistry: ComponentItem[] = [
   shimmerButton,
   glowButton,
   hoverButton,
+  softGrid,
+  dotMatrix,
+  spotlightGrid,
+  crossGrid,
+  diagonalStripes,
+  radialDots,
   // auroraGradient,
   // radialSpotlight,
-  // softGrid,
 ];
