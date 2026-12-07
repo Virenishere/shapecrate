@@ -16,6 +16,10 @@ export {
   DiagonalStripes,
 } from "./elements/backgrounds/diagonal-stripes";
 export { radialDots, RadialDotsPreview, RadialDots } from "./elements/backgrounds/radial-dots";
+export { featureCard, FeatureCardPreview, FeatureCard } from "./elements/cards/feature-card";
+export { pricingCard, PricingCardPreview, PricingCard } from "./elements/cards/pricing-card";
+export { profileCard, ProfileCardPreview, ProfileCard } from "./elements/cards/profile-card";
+export { statCard, StatCardPreview, StatCard } from "./elements/cards/stat-card";
 export { simpleButton, SimpleButtonPreview } from "./elements/buttons/simple-button";
 export {
   popoverButton,
@@ -49,6 +53,10 @@ import { spotlightGrid } from "./elements/backgrounds/spotlight-grid";
 import { crossGrid } from "./elements/backgrounds/cross-grid";
 import { diagonalStripes } from "./elements/backgrounds/diagonal-stripes";
 import { radialDots } from "./elements/backgrounds/radial-dots";
+import { featureCard } from "./elements/cards/feature-card";
+import { pricingCard } from "./elements/cards/pricing-card";
+import { profileCard } from "./elements/cards/profile-card";
+import { statCard } from "./elements/cards/stat-card";
 import { simpleButton } from "./elements/buttons/simple-button";
 import { popoverButton } from "./elements/buttons/popup-button";
 import { shimmerButton } from "./elements/buttons/shimmer-button";
@@ -68,6 +76,10 @@ export const componentsRegistry: ComponentItem[] = [
   crossGrid,
   diagonalStripes,
   radialDots,
+  featureCard,
+  pricingCard,
+  profileCard,
+  statCard,
   // auroraGradient,
   // radialSpotlight,
 ];

@@ -83,6 +83,7 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
       : undefined);
 
   const isButton = item?.category === "buttons";
+  const isCard = item?.category === "cards";
   const isPopover = item?.id === "popover-button" || item?.id === "popup-button";
   const isShimmer = item?.id === "shimmer-button";
   const isGlow = item?.id === "glow-button";
@@ -92,14 +93,14 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
       ? "#171918"
       : isHover
       ? "linear-gradient(90deg, #625de8, #8584c2)"
-      : isGlow || isButton
+      : isGlow || isButton || isCard
       ? "#625de8"
       : item?.id === "radial-spotlight"
       ? "rgba(147, 130, 245, 0.75)"
       : item?.category === "backgrounds"
       ? "#625de8"
       : "#a7f3d0";
-  const defaultRadius = isButton ? 12 : 24;
+  const defaultRadius = isButton ? 12 : isCard ? 20 : 24;
 
   const [accentColor, setAccentColor] = useState(defaultColor);
   const [cornerRadius, setCornerRadius] = useState(defaultRadius);
@@ -424,6 +425,28 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
 .${item.id}:active {
   transform: scale(0.98);
 }`
+    : isCard
+    ? `.${item.id} {
+  width: 100%;
+  max-width: 300px;
+  padding: 20px;
+  border-radius: ${cornerRadius}px;
+  border: 1px solid color-mix(in srgb, ${accentColor} 30%, #dfe2de);
+  background-color: #ffffff;
+  box-shadow: 0 2px 10px rgba(23, 25, 24, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.${item.id}:hover {
+  transform: translateY(-2px);
+  border-color: ${accentColor};
+  box-shadow: 0 12px 24px -8px color-mix(in srgb, ${accentColor} 22%, transparent);
+}
+
+.${item.id}-accent {
+  background-color: ${accentColor};
+  color: #ffffff;
+}`
     : item.category === "backgrounds"
     ? (() => {
         const bg = getBackgroundPattern(item.id, accentColor);
@@ -699,6 +722,15 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
     <path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
   </svg>
 </button>`
+    : isCard
+    ? item.code.html
+        .replace(/rounded-2xl/g, "")
+        .replace(/bg-\[#625de8\]/g, "")
+        .replace(/style="[^"]*"/g, "")
+        .replace(
+          /<div\n?\s*class="/,
+          `<div\n  style="border-radius: ${cornerRadius}px; border-color: color-mix(in srgb, ${accentColor} 35%, transparent);"\n  class="`
+        )
     : item.category === "backgrounds"
     ? (() => {
         const bg = getBackgroundPattern(item.id, accentColor);
@@ -1107,6 +1139,202 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
               />
             </svg>
           </button>
+        ) : isCard ? (
+          item.id === "pricing-card" ? (
+            <div
+              className="w-full max-w-[300px] border bg-white p-5 shadow-sm transition-all duration-200 hover:shadow-md dark:bg-[#181b19]"
+              style={{
+                borderRadius: `${cornerRadius}px`,
+                borderColor: `color-mix(in srgb, ${accentColor} 38%, transparent)`,
+              }}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-[#555a57] dark:text-[#b6bcb8]">
+                  Pro Plan
+                </span>
+                <span
+                  className="rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold"
+                  style={{
+                    backgroundColor: `color-mix(in srgb, ${accentColor} 16%, transparent)`,
+                    color: accentColor,
+                  }}
+                >
+                  Popular
+                </span>
+              </div>
+              <div className="mt-2.5 flex items-baseline gap-1">
+                <span className="text-2xl font-extrabold tracking-tight text-[#171918] dark:text-[#f5f7f4]">
+                  $19
+                </span>
+                <span className="text-xs text-[#7b817d] dark:text-[#818982]">
+                  /mo
+                </span>
+              </div>
+              <ul className="mt-3.5 space-y-2 text-xs text-[#555a57] dark:text-[#b6bcb8]">
+                <li className="flex items-center gap-2">
+                  <svg
+                    className="size-3.5 shrink-0"
+                    style={{ color: accentColor }}
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2.5}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6L9 17l-5-5" />
+                  </svg>
+                  <span>Unlimited components &amp; updates</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <svg
+                    className="size-3.5 shrink-0"
+                    style={{ color: accentColor }}
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2.5}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6L9 17l-5-5" />
+                  </svg>
+                  <span>Commercial MIT license</span>
+                </li>
+              </ul>
+              <button
+                type="button"
+                className="mt-4 w-full rounded-xl px-4 py-2.5 text-xs font-semibold text-white transition-all hover:brightness-110 active:scale-[0.98]"
+                style={{ backgroundColor: accentColor }}
+              >
+                Get started
+              </button>
+            </div>
+          ) : item.id === "profile-card" ? (
+            <div
+              className="w-full max-w-[300px] border border-[#dfe2de] bg-white p-5 shadow-xs transition-all duration-200 hover:shadow-md dark:border-[#303531] dark:bg-[#181b19]"
+              style={{ borderRadius: `${cornerRadius}px` }}
+            >
+              <div className="flex items-center gap-3">
+                <div
+                  className="flex size-11 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white shadow-xs"
+                  style={{
+                    background: `linear-gradient(135deg, ${accentColor}, color-mix(in srgb, ${accentColor} 65%, #ffffff))`,
+                  }}
+                >
+                  AR
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="truncate text-sm font-bold text-[#171918] dark:text-[#f5f7f4]">
+                      Alex Rivera
+                    </h3>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#c7f36b]/35 px-2 py-0.5 text-[10px] font-semibold text-[#171918] dark:bg-[#c7f36b]/20 dark:text-[#c7f36b]">
+                      <span className="size-1.5 rounded-full bg-[#10b981]" />
+                      Available
+                    </span>
+                  </div>
+                  <p className="truncate text-xs text-[#555a57] dark:text-[#b6bcb8]">
+                    Design Engineer
+                  </p>
+                </div>
+              </div>
+              <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-[#f3f4f2] p-2.5 text-center dark:bg-[#202421]">
+                <div>
+                  <div className="text-xs font-bold text-[#171918] dark:text-[#f5f7f4]">42</div>
+                  <div className="text-[10px] text-[#7b817d] dark:text-[#818982]">Blocks</div>
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-[#171918] dark:text-[#f5f7f4]">1.8k</div>
+                  <div className="text-[10px] text-[#7b817d] dark:text-[#818982]">Stars</div>
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-[#171918] dark:text-[#f5f7f4]">MIT</div>
+                  <div className="text-[10px] text-[#7b817d] dark:text-[#818982]">License</div>
+                </div>
+              </div>
+            </div>
+          ) : item.id === "stat-card" ? (
+            <div
+              className="w-full max-w-[300px] border border-[#dfe2de] bg-white p-5 shadow-xs transition-all duration-200 hover:shadow-md dark:border-[#303531] dark:bg-[#181b19]"
+              style={{ borderRadius: `${cornerRadius}px` }}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-medium text-[#555a57] dark:text-[#b6bcb8]">
+                  Monthly Active Users
+                </span>
+                <span className="rounded-full bg-[#c7f36b]/40 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#171918] dark:bg-[#c7f36b]/20 dark:text-[#c7f36b]">
+                  +18.4%
+                </span>
+              </div>
+              <div className="mt-2.5 flex items-end justify-between gap-4">
+                <div>
+                  <div className="text-2xl font-extrabold tracking-tight text-[#171918] dark:text-[#f5f7f4]">
+                    24,890
+                  </div>
+                  <p className="mt-1 text-[11px] text-[#7b817d] dark:text-[#818982]">
+                    vs. previous 30 days
+                  </p>
+                </div>
+                <div className="flex h-10 items-end gap-1" aria-hidden="true">
+                  {[35, 55, 45, 70, 60, 88, 100].map((height, idx, arr) => (
+                    <span
+                      key={idx}
+                      className="w-1.5 rounded-full transition-all"
+                      style={{
+                        height: `${height}%`,
+                        backgroundColor:
+                          idx === arr.length - 1
+                            ? accentColor
+                            : `color-mix(in srgb, ${accentColor} 25%, transparent)`,
+                      }}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div
+              className="group w-full max-w-[300px] border border-[#dfe2de] bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-[#303531] dark:bg-[#181b19]"
+              style={{ borderRadius: `${cornerRadius}px` }}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <div
+                  className="flex size-9 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105"
+                  style={{
+                    backgroundColor: `color-mix(in srgb, ${accentColor} 16%, transparent)`,
+                    color: accentColor,
+                  }}
+                >
+                  <svg
+                    className="size-4.5"
+                    width={18}
+                    height={18}
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                  </svg>
+                </div>
+                <span className="rounded-full bg-[#f3f4f2] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#555a57] dark:bg-[#202421] dark:text-[#b6bcb8]">
+                  Core
+                </span>
+              </div>
+              <h3 className="mt-3.5 text-sm font-bold tracking-tight text-[#171918] dark:text-[#f5f7f4]">
+                Zero-config builds
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-[#555a57] dark:text-[#b6bcb8]">
+                Copy clean HTML and CSS blocks straight into your project with zero runtime overhead.
+              </p>
+            </div>
+          )
         ) : item.category === "backgrounds" ? (
           (() => {
             const bg = getBackgroundPattern(item.id, accentColor);

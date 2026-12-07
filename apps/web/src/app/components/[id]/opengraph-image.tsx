@@ -37,6 +37,7 @@ export default async function Image({
 
   // Visual preview element depending on component category or id
   const isButton = item?.category === "buttons";
+  const isCard = item?.category === "cards";
   const isBackground = item?.category === "backgrounds";
   const isDotMatrix = item?.id === "dot-matrix" || item?.id === "radial-dots";
   const isStripes = item?.id === "diagonal-stripes";
@@ -256,6 +257,87 @@ export default async function Image({
                     : "Start building"}
                 </span>
                 <span style={{ fontSize: "18px" }}>→</span>
+              </div>
+            ) : isCard ? (
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "12px",
+                  width: "300px",
+                  padding: "22px",
+                  borderRadius: "18px",
+                  backgroundColor: "#202421",
+                  border: "1px solid rgba(145, 141, 244, 0.35)",
+                  boxShadow: "0 14px 32px rgba(0, 0, 0, 0.4)",
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                  }}
+                >
+                  <div
+                    style={{
+                      width: "36px",
+                      height: "36px",
+                      borderRadius: "10px",
+                      backgroundColor: "rgba(98, 93, 232, 0.25)",
+                      border: "1px solid rgba(145, 141, 244, 0.45)",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      color: "#c7f36b",
+                      fontSize: "16px",
+                      fontWeight: 700,
+                    }}
+                  >
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#c7f36b"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                    </svg>
+                  </div>
+                  <div
+                    style={{
+                      padding: "4px 10px",
+                      borderRadius: "9999px",
+                      backgroundColor: "rgba(199, 243, 107, 0.16)",
+                      color: "#c7f36b",
+                      fontSize: "12px",
+                      fontWeight: 700,
+                    }}
+                  >
+                    CARD UI
+                  </div>
+                </div>
+                <div
+                  style={{
+                    fontSize: "20px",
+                    fontWeight: 700,
+                    color: "#ffffff",
+                  }}
+                >
+                  {title}
+                </div>
+                <div
+                  style={{
+                    fontSize: "13px",
+                    color: "#b6bcb8",
+                    lineHeight: 1.4,
+                  }}
+                >
+                  Copy, paste, and customize with zero dependencies.
+                </div>
               </div>
             ) : null}
           </div>
