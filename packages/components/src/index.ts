@@ -16,6 +16,19 @@ export {
   DiagonalStripes,
 } from "./elements/backgrounds/diagonal-stripes";
 export { radialDots, RadialDotsPreview, RadialDots } from "./elements/backgrounds/radial-dots";
+export { meshAurora, MeshAuroraPreview, MeshAurora } from "./elements/backgrounds/mesh-aurora";
+export { horizonGlow, HorizonGlowPreview, HorizonGlow } from "./elements/backgrounds/horizon-glow";
+export {
+  isometricGrid,
+  IsometricGridPreview,
+  IsometricGrid,
+} from "./elements/backgrounds/isometric-grid";
+export {
+  concentricRings,
+  ConcentricRingsPreview,
+  ConcentricRings,
+} from "./elements/backgrounds/concentric-rings";
+export { checkerWeave, CheckerWeavePreview, CheckerWeave } from "./elements/backgrounds/checker-weave";
 export { featureCard, FeatureCardPreview, FeatureCard } from "./elements/cards/feature-card";
 export { pricingCard, PricingCardPreview, PricingCard } from "./elements/cards/pricing-card";
 export { profileCard, ProfileCardPreview, ProfileCard } from "./elements/cards/profile-card";
@@ -53,6 +66,11 @@ import { spotlightGrid } from "./elements/backgrounds/spotlight-grid";
 import { crossGrid } from "./elements/backgrounds/cross-grid";
 import { diagonalStripes } from "./elements/backgrounds/diagonal-stripes";
 import { radialDots } from "./elements/backgrounds/radial-dots";
+import { meshAurora } from "./elements/backgrounds/mesh-aurora";
+import { horizonGlow } from "./elements/backgrounds/horizon-glow";
+import { isometricGrid } from "./elements/backgrounds/isometric-grid";
+import { concentricRings } from "./elements/backgrounds/concentric-rings";
+import { checkerWeave } from "./elements/backgrounds/checker-weave";
 import { featureCard } from "./elements/cards/feature-card";
 import { pricingCard } from "./elements/cards/pricing-card";
 import { profileCard } from "./elements/cards/profile-card";
@@ -76,6 +94,11 @@ export const componentsRegistry: ComponentItem[] = [
   crossGrid,
   diagonalStripes,
   radialDots,
+  meshAurora,
+  horizonGlow,
+  isometricGrid,
+  concentricRings,
+  checkerWeave,
   featureCard,
   pricingCard,
   profileCard,

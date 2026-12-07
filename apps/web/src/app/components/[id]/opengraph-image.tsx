@@ -44,8 +44,14 @@ export default async function Image({
   const isGrid =
     item?.id === "soft-grid" ||
     item?.id === "spotlight-grid" ||
-    item?.id === "cross-grid";
-  const isSpotlight = item?.id === "radial-spotlight";
+    item?.id === "cross-grid" ||
+    item?.id === "isometric-grid";
+  const isMeshOrGlow =
+    item?.id === "mesh-aurora" ||
+    item?.id === "horizon-glow" ||
+    item?.id === "concentric-rings" ||
+    item?.id === "checker-weave";
+  const isSpotlight = item?.id === "radial-spotlight" || isMeshOrGlow;
 
   return new ImageResponse(
     (

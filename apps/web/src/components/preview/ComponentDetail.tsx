@@ -65,6 +65,33 @@ function getBackgroundPattern(id: string, accentColor: string): BackgroundPatter
         backgroundSize: "18px 18px",
         maskImage: "radial-gradient(ellipse 70% 70% at 50% 50%, #000 35%, transparent 100%)",
       };
+    case "mesh-aurora":
+      return {
+        backgroundImage: [
+          `radial-gradient(circle at 18% 22%, color-mix(in srgb, ${accentColor} 32%, transparent) 0%, transparent 45%)`,
+          `radial-gradient(circle at 82% 20%, rgba(199, 243, 107, 0.28) 0%, transparent 42%)`,
+          `radial-gradient(circle at 52% 85%, rgba(56, 189, 248, 0.22) 0%, transparent 50%)`,
+        ].join(", "),
+      };
+    case "horizon-glow":
+      return {
+        backgroundImage: `radial-gradient(110% 75% at 50% 100%, color-mix(in srgb, ${accentColor} 36%, transparent) 0%, color-mix(in srgb, ${accentColor} 14%, transparent) 42%, transparent 72%)`,
+      };
+    case "isometric-grid":
+      return {
+        backgroundImage: `linear-gradient(30deg, ${stripe} 1px, transparent 1px), linear-gradient(-30deg, ${stripe} 1px, transparent 1px)`,
+        backgroundSize: "32px 32px",
+      };
+    case "concentric-rings":
+      return {
+        backgroundImage: `repeating-radial-gradient(circle at 50% 50%, transparent 0, transparent 22px, color-mix(in srgb, ${accentColor} 22%, transparent) 23px, transparent 24px)`,
+        maskImage: "radial-gradient(ellipse 75% 75% at 50% 50%, #000 35%, transparent 100%)",
+      };
+    case "checker-weave":
+      return {
+        backgroundImage: `conic-gradient(${lineSoft} 90deg, transparent 90deg 180deg, ${lineSoft} 180deg 270deg, transparent 270deg)`,
+        backgroundSize: "24px 24px",
+      };
     case "soft-grid":
     default:
       return {
