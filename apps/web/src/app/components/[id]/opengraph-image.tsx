@@ -38,6 +38,7 @@ export default async function Image({
   // Visual preview element depending on component category or id
   const isButton = item?.category === "buttons";
   const isCard = item?.category === "cards";
+  const isEffect = item?.category === "effects";
   const isBackground = item?.category === "backgrounds";
   const isDotMatrix = item?.id === "dot-matrix" || item?.id === "radial-dots";
   const isStripes = item?.id === "diagonal-stripes";
@@ -344,6 +345,23 @@ export default async function Image({
                 >
                   Copy, paste, and customize with zero dependencies.
                 </div>
+              </div>
+            ) : isEffect ? (
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  padding: "20px 28px",
+                  borderRadius: "18px",
+                  backgroundColor: "rgba(255, 255, 255, 0.08)",
+                  border: "1px solid rgba(199, 243, 107, 0.4)",
+                  color: "#f5f7f4",
+                  fontSize: "20px",
+                  fontWeight: 700,
+                }}
+              >
+                {title}
               </div>
             ) : null}
           </div>

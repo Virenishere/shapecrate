@@ -111,6 +111,7 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
 
   const isButton = item?.category === "buttons";
   const isCard = item?.category === "cards";
+  const isEffect = item?.category === "effects";
   const isPopover = item?.id === "popover-button" || item?.id === "popup-button";
   const isShimmer = item?.id === "shimmer-button";
   const isGlow = item?.id === "glow-button";
@@ -122,12 +123,16 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
       ? "linear-gradient(90deg, #625de8, #8584c2)"
       : isGlow || isButton || isCard
       ? "#625de8"
+      : item?.id === "pulse-beacon"
+      ? "#10b981"
+      : isEffect
+      ? "#625de8"
       : item?.id === "radial-spotlight"
       ? "rgba(147, 130, 245, 0.75)"
       : item?.category === "backgrounds"
       ? "#625de8"
       : "#a7f3d0";
-  const defaultRadius = isButton ? 12 : isCard ? 20 : 24;
+  const defaultRadius = isButton ? 12 : isCard ? 20 : isEffect ? 16 : 24;
 
   const [accentColor, setAccentColor] = useState(defaultColor);
   const [cornerRadius, setCornerRadius] = useState(defaultRadius);
@@ -474,6 +479,59 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
   background-color: ${accentColor};
   color: #ffffff;
 }`
+    : isEffect
+    ? item.id === "pulse-beacon"
+      ? `.pulse-beacon {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: ${cornerRadius}px;
+  border: 1px solid #dfe2de;
+  background-color: #ffffff;
+}
+
+.pulse-beacon-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: ${accentColor};
+}`
+      : item.id === "text-shimmer"
+      ? `@keyframes text-shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.text-shimmer {
+  background: linear-gradient(110deg, #555a57 42%, ${accentColor} 50%, #555a57 58%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-shimmer 2.8s linear infinite;
+}`
+      : item.id === "gradient-border"
+      ? `.gradient-border {
+  padding: 1.5px;
+  border-radius: ${cornerRadius}px;
+  background: linear-gradient(90deg, ${accentColor}, #a855f7, #c7f36b);
+}
+
+.gradient-border-inner {
+  padding: 16px;
+  border-radius: ${Math.max(cornerRadius - 1.5, 0)}px;
+  background-color: #ffffff;
+}`
+      : `.glass-panel {
+  padding: 16px;
+  border-radius: ${cornerRadius}px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: color-mix(in srgb, ${accentColor} 12%, rgba(255, 255, 255, 0.6));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}`
     : item.category === "backgrounds"
     ? (() => {
         const bg = getBackgroundPattern(item.id, accentColor);
@@ -758,6 +816,8 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
           /<div\n?\s*class="/,
           `<div\n  style="border-radius: ${cornerRadius}px; border-color: color-mix(in srgb, ${accentColor} 35%, transparent);"\n  class="`
         )
+    : isEffect
+    ? item.code.html
     : item.category === "backgrounds"
     ? (() => {
         const bg = getBackgroundPattern(item.id, accentColor);
@@ -1360,6 +1420,98 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
               <p className="mt-1 text-xs leading-relaxed text-[#555a57] dark:text-[#b6bcb8]">
                 Copy clean HTML and CSS blocks straight into your project with zero runtime overhead.
               </p>
+            </div>
+          )
+        ) : isEffect ? (
+          item.id === "pulse-beacon" ? (
+            <div
+              className="inline-flex items-center gap-2.5 border border-[#dfe2de] bg-white px-4 py-2 shadow-xs dark:border-[#303531] dark:bg-[#181b19]"
+              style={{ borderRadius: `${cornerRadius}px` }}
+            >
+              <span className="relative flex size-2.5">
+                <span
+                  className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75"
+                  style={{ backgroundColor: accentColor }}
+                />
+                <span
+                  className="relative inline-flex size-2.5 rounded-full"
+                  style={{ backgroundColor: accentColor }}
+                />
+              </span>
+              <span className="text-xs font-semibold text-[#171918] dark:text-[#f5f7f4]">
+                Systems Operational
+              </span>
+            </div>
+          ) : item.id === "gradient-border" ? (
+            <div
+              className="group relative w-full max-w-[280px] p-[1.5px] shadow-sm transition-all duration-300 hover:shadow-lg"
+              style={{
+                borderRadius: `${cornerRadius}px`,
+                background: `linear-gradient(90deg, ${accentColor}, #a855f7, #c7f36b)`,
+              }}
+            >
+              <div
+                className="bg-white p-4 dark:bg-[#181b19]"
+                style={{ borderRadius: `${Math.max(cornerRadius - 1.5, 0)}px` }}
+              >
+                <span
+                  className="font-mono text-[10px] font-semibold uppercase tracking-wider"
+                  style={{ color: accentColor }}
+                >
+                  HIGHLIGHT
+                </span>
+                <h3 className="mt-1 text-sm font-bold text-[#171918] dark:text-[#f5f7f4]">
+                  Iridescent Frame
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#555a57] dark:text-[#b6bcb8]">
+                  Crisp multi-stop gradient border with subtle ambient glow.
+                </p>
+              </div>
+            </div>
+          ) : item.id === "text-shimmer" ? (
+            <div
+              className="inline-flex items-center border border-[#dfe2de] bg-white px-5 py-2.5 shadow-2xs dark:border-[#303531] dark:bg-[#181b19]"
+              style={{ borderRadius: `${cornerRadius}px` }}
+            >
+              <span
+                className="bg-clip-text text-base font-bold tracking-tight text-transparent"
+                style={{
+                  backgroundImage: `linear-gradient(110deg, #555a57 42%, ${accentColor} 50%, #555a57 58%)`,
+                  backgroundSize: "220% 100%",
+                  animation: "text-shimmer 2.8s linear infinite",
+                }}
+              >
+                Introducing Shapecrate v2
+              </span>
+            </div>
+          ) : (
+            <div className="relative flex items-center justify-center p-6">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -left-2 -top-1 size-24 rounded-full blur-xl opacity-55"
+                style={{ backgroundColor: accentColor }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-1 -right-2 size-24 rounded-full bg-[#c7f36b]/55 blur-xl"
+              />
+              <div
+                className="relative w-full max-w-[280px] border border-white/50 bg-white/60 p-5 shadow-lg backdrop-blur-md transition-all duration-200 hover:bg-white/75 dark:border-white/15 dark:bg-white/10 dark:hover:bg-white/15"
+                style={{ borderRadius: `${cornerRadius}px` }}
+              >
+                <div
+                  className="text-xs font-semibold uppercase tracking-wider"
+                  style={{ color: accentColor }}
+                >
+                  Glassmorphism
+                </div>
+                <div className="mt-1 text-sm font-bold text-[#171918] dark:text-[#f5f7f4]">
+                  Frosted Glass
+                </div>
+                <p className="mt-1 text-xs text-[#555a57] dark:text-[#b6bcb8]">
+                  Backdrop blur with crisp translucent border
+                </p>
+              </div>
             </div>
           )
         ) : item.category === "backgrounds" ? (

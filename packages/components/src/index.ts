@@ -33,6 +33,14 @@ export { featureCard, FeatureCardPreview, FeatureCard } from "./elements/cards/f
 export { pricingCard, PricingCardPreview, PricingCard } from "./elements/cards/pricing-card";
 export { profileCard, ProfileCardPreview, ProfileCard } from "./elements/cards/profile-card";
 export { statCard, StatCardPreview, StatCard } from "./elements/cards/stat-card";
+export { glassPanel, GlassPanelPreview, GlassPanel } from "./elements/effects/glass-panel";
+export { pulseBeacon, PulseBeaconPreview, PulseBeacon } from "./elements/effects/pulse-beacon";
+export {
+  gradientBorder,
+  GradientBorderPreview,
+  GradientBorder,
+} from "./elements/effects/gradient-border";
+export { textShimmer, TextShimmerPreview, TextShimmer } from "./elements/effects/text-shimmer";
 export { simpleButton, SimpleButtonPreview } from "./elements/buttons/simple-button";
 export {
   popoverButton,
@@ -75,6 +83,10 @@ import { featureCard } from "./elements/cards/feature-card";
 import { pricingCard } from "./elements/cards/pricing-card";
 import { profileCard } from "./elements/cards/profile-card";
 import { statCard } from "./elements/cards/stat-card";
+import { glassPanel } from "./elements/effects/glass-panel";
+import { pulseBeacon } from "./elements/effects/pulse-beacon";
+import { gradientBorder } from "./elements/effects/gradient-border";
+import { textShimmer } from "./elements/effects/text-shimmer";
 import { simpleButton } from "./elements/buttons/simple-button";
 import { popoverButton } from "./elements/buttons/popup-button";
 import { shimmerButton } from "./elements/buttons/shimmer-button";
@@ -103,6 +115,10 @@ export const componentsRegistry: ComponentItem[] = [
   pricingCard,
   profileCard,
   statCard,
+  glassPanel,
+  pulseBeacon,
+  gradientBorder,
+  textShimmer,
   // auroraGradient,
   // radialSpotlight,
 ];
