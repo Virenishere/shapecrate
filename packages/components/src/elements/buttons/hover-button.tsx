@@ -1,8 +1,9 @@
 import React from "react";
-import type { ComponentItem } from "../../types";
+import type { ComponentItem, ComponentPreviewProps } from "../../types";
 
 export interface HoverButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+    ComponentPreviewProps {
   children?: React.ReactNode;
   icon?: React.ReactNode;
   className?: string;
@@ -19,19 +20,39 @@ export function HoverButton({
   icon,
   className = "",
   fillColor,
+  accentColor,
+  cornerRadius,
+  style,
   ...props
 }: HoverButtonProps) {
+  const effectiveFill =
+    fillColor ||
+    (accentColor
+      ? `linear-gradient(90deg, ${accentColor}, color-mix(in srgb, ${accentColor} 65%, #ffffff))`
+      : undefined);
+
   return (
     <button
       type="button"
       className={`group relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-xl border border-white/15 bg-[#171918] px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-black/25 transition-all duration-300 hover:border-white/30 hover:shadow-lg hover:shadow-black/35 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#625de8] dark:border-white/20 dark:bg-[#111312] ${className}`}
+      style={{
+        ...(cornerRadius !== undefined ? { borderRadius: `${cornerRadius}px` } : {}),
+        ...style,
+      }}
       {...props}
     >
       {/* Sliding Fill Backdrop (slides up smoothly on hover) */}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 translate-y-full rounded-xl bg-gradient-to-r from-[#625de8] to-[#8584c2] transition-transform duration-300 ease-out group-hover:translate-y-0"
-        style={fillColor ? { background: fillColor } : undefined}
+        style={
+          effectiveFill || cornerRadius !== undefined
+            ? {
+                ...(effectiveFill ? { background: effectiveFill } : {}),
+                ...(cornerRadius !== undefined ? { borderRadius: `${cornerRadius}px` } : {}),
+              }
+            : undefined
+        }
       />
 
       {/* Leading Sparkle / Cursor Icon */}
@@ -78,8 +99,8 @@ export function HoverButton({
   );
 }
 
-export function HoverButtonPreview() {
-  return <HoverButton />;
+export function HoverButtonPreview(props: ComponentPreviewProps = {}) {
+  return <HoverButton {...props} />;
 }
 
 export const hoverButton: ComponentItem = {

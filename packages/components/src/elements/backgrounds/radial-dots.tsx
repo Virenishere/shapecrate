@@ -1,43 +1,57 @@
 import React from "react";
-import type { ComponentItem } from "../../types";
+import type { ComponentItem, ComponentPreviewProps } from "../../types";
 
-export interface RadialDotsProps {
+export interface RadialDotsProps extends ComponentPreviewProps {
   children?: React.ReactNode;
   className?: string;
 }
 
-const RADIAL_DOTS_MASK = {
-  backgroundImage:
-    "radial-gradient(circle, rgba(98, 93, 232, 0.42) 1.5px, transparent 1.5px)",
-  backgroundSize: "18px 18px",
-  maskImage:
-    "radial-gradient(ellipse 70% 70% at 50% 50%, #000 35%, transparent 100%)",
-  WebkitMaskImage:
-    "radial-gradient(ellipse 70% 70% at 50% 50%, #000 35%, transparent 100%)",
-};
+function getRadialDotsMask(accentColor?: string) {
+  const dot = accentColor
+    ? `color-mix(in srgb, ${accentColor} 42%, transparent)`
+    : "rgba(98, 93, 232, 0.42)";
+  return {
+    backgroundImage: `radial-gradient(circle, ${dot} 1.5px, transparent 1.5px)`,
+    backgroundSize: "18px 18px",
+    maskImage:
+      "radial-gradient(ellipse 70% 70% at 50% 50%, #000 35%, transparent 100%)",
+    WebkitMaskImage:
+      "radial-gradient(ellipse 70% 70% at 50% 50%, #000 35%, transparent 100%)",
+  };
+}
 
-export function RadialDots({ children, className = "" }: RadialDotsProps) {
+export function RadialDots({
+  children,
+  className = "",
+  accentColor,
+  cornerRadius,
+}: RadialDotsProps) {
   return (
     <div
       className={`relative min-h-[320px] w-full overflow-hidden rounded-3xl bg-[#fbfbfa] dark:bg-[#111312] transition-colors ${className}`}
+      style={
+        cornerRadius !== undefined ? { borderRadius: `${cornerRadius}px` } : undefined
+      }
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
-        style={RADIAL_DOTS_MASK}
+        style={getRadialDotsMask(accentColor)}
       />
       {children ? <div className="relative z-10">{children}</div> : null}
     </div>
   );
 }
 
-export function RadialDotsPreview() {
+export function RadialDotsPreview({
+  accentColor,
+}: ComponentPreviewProps = {}) {
   return (
     <div className="absolute inset-0 bg-[#fbfbfa] dark:bg-[#111312] transition-colors">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
-        style={RADIAL_DOTS_MASK}
+        style={getRadialDotsMask(accentColor)}
       />
     </div>
   );

@@ -1,10 +1,24 @@
-import type { ComponentItem } from "../../types";
+import type { ComponentItem, ComponentPreviewProps } from "../../types";
 
-export function SimpleButtonPreview() {
+export function SimpleButtonPreview({
+  accentColor,
+  cornerRadius,
+}: ComponentPreviewProps = {}) {
   return (
     <button
       type="button"
       className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#625de8] px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-[#625de8]/25 transition-all hover:bg-[#524dd4] hover:shadow-lg hover:shadow-[#625de8]/30 active:scale-[0.98]"
+      style={
+        accentColor || cornerRadius !== undefined
+          ? {
+              backgroundColor: accentColor,
+              borderRadius: cornerRadius !== undefined ? `${cornerRadius}px` : undefined,
+              boxShadow: accentColor
+                ? `0 4px 14px 0 color-mix(in srgb, ${accentColor} 25%, transparent)`
+                : undefined,
+            }
+          : undefined
+      }
     >
       <span>Start building</span>
       <svg

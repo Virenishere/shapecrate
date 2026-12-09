@@ -101,6 +101,20 @@ function getBackgroundPattern(id: string, accentColor: string): BackgroundPatter
   }
 }
 
+function getGradientCssImage(id: string, accentColor: string): string {
+  switch (id) {
+    case "radial-spotlight":
+      return `radial-gradient(circle at 50% 50%, color-mix(in srgb, ${accentColor} 65%, transparent) 0%, color-mix(in srgb, ${accentColor} 40%, transparent) 30%, color-mix(in srgb, ${accentColor} 15%, transparent) 50%, transparent 70%)`;
+    case "sunset-glow":
+      return `radial-gradient(circle at 20% 25%, color-mix(in srgb, ${accentColor} 50%, transparent) 0%, transparent 48%), radial-gradient(circle at 80% 35%, rgba(251, 146, 60, 0.45) 0%, transparent 48%), radial-gradient(circle at 50% 90%, rgba(250, 204, 21, 0.35) 0%, transparent 52%)`;
+    case "prisma-conic":
+      return `conic-gradient(from 135deg at 50% 50%, color-mix(in srgb, ${accentColor} 45%, transparent) 0deg, rgba(56, 189, 248, 0.38) 110deg, rgba(199, 243, 107, 0.42) 220deg, color-mix(in srgb, ${accentColor} 45%, transparent) 360deg)`;
+    case "aurora-gradient":
+    default:
+      return `radial-gradient(circle at 15% 25%, color-mix(in srgb, ${accentColor} 55%, transparent) 0%, transparent 48%), radial-gradient(circle at 85% 25%, rgba(96, 165, 250, 0.55) 0%, transparent 48%), radial-gradient(circle at 50% 85%, rgba(167, 139, 250, 0.45) 0%, transparent 55%)`;
+  }
+}
+
 export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailProps) {
   const item =
     propItem ||
@@ -112,6 +126,8 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
   const isButton = item?.category === "buttons";
   const isCard = item?.category === "cards";
   const isEffect = item?.category === "effects";
+  const isFullCanvas =
+    item?.category === "backgrounds" || item?.category === "gradients";
   const isPopover = item?.id === "popover-button" || item?.id === "popup-button";
   const isShimmer = item?.id === "shimmer-button";
   const isGlow = item?.id === "glow-button";
@@ -119,20 +135,20 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
   const defaultColor =
     isPopover || isShimmer
       ? "#171918"
-      : isHover
-      ? "linear-gradient(90deg, #625de8, #8584c2)"
-      : isGlow || isButton || isCard
-      ? "#625de8"
       : item?.id === "pulse-beacon"
       ? "#10b981"
-      : isEffect
+      : item?.id === "aurora-gradient"
+      ? "#34d399"
+      : item?.id === "sunset-glow"
+      ? "#fb7185"
+      : isGlow || isHover || isButton || isCard || isEffect || isFullCanvas
       ? "#625de8"
-      : item?.id === "radial-spotlight"
-      ? "rgba(147, 130, 245, 0.75)"
-      : item?.category === "backgrounds"
-      ? "#625de8"
-      : "#a7f3d0";
-  const defaultRadius = isButton ? 12 : isCard ? 20 : isEffect ? 16 : 24;
+      : "#625de8";
+  const defaultRadius = isButton
+    ? 12
+    : isCard || item?.id === "glass-panel" || item?.id === "gradient-border"
+    ? 16
+    : 24;
 
   const [accentColor, setAccentColor] = useState(defaultColor);
   const [cornerRadius, setCornerRadius] = useState(defaultRadius);
@@ -397,7 +413,7 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
 .hover-btn-fill {
   position: absolute;
   inset: 0;
-  background: ${accentColor};
+  background: ${accentColor === "#625de8" ? "linear-gradient(90deg, #625de8, #8584c2)" : `linear-gradient(90deg, ${accentColor}, color-mix(in srgb, ${accentColor} 65%, #ffffff))`};
   transform: translateY(100%);
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
@@ -576,20 +592,27 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
         }
         return lines.filter((l) => l !== undefined).join("\n");
       })()
-    : item.id === "radial-spotlight"
+    : item.id === "prisma-conic"
     ? `.${item.id} {
+  position: relative;
   min-height: 320px;
-  background:
-    radial-gradient(circle at 50% 50%, ${accentColor} 0%, rgba(167, 139, 250, 0.4) 30%, rgba(98, 93, 232, 0.15) 50%, transparent 70%),
-    #fbfbfa;
   border-radius: ${cornerRadius}px;
+  background-color: #fbfbfa;
+  overflow: hidden;
+}
+
+.${item.id}::before {
+  content: "";
+  position: absolute;
+  inset: -48px;
+  filter: blur(64px);
+  opacity: 0.85;
+  background-image: ${getGradientCssImage(item.id, accentColor)};
 }`
     : `.${item.id} {
   min-height: 320px;
-  background:
-    radial-gradient(circle at 20% 20%, ${accentColor} 0, transparent 38%),
-    radial-gradient(circle at 80% 10%, #bfdbfe 0, transparent 38%),
-    linear-gradient(135deg, #f8fafc, #eef2ff);
+  background-color: #fbfbfa;
+  background-image: ${getGradientCssImage(item.id, accentColor)};
   border-radius: ${cornerRadius}px;
 }`;
 
@@ -750,7 +773,7 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
   <span
     aria-hidden="true"
     class="hover-btn-fill pointer-events-none absolute inset-0 translate-y-full transition-transform duration-300 ease-out group-hover:translate-y-0"
-    style="border-radius: ${cornerRadius}px; background: ${accentColor};"
+    style="border-radius: ${cornerRadius}px; background: ${accentColor === "#625de8" ? "linear-gradient(90deg, #625de8, #8584c2)" : `linear-gradient(90deg, ${accentColor}, color-mix(in srgb, ${accentColor} 65%, #ffffff))`};"
   ></span>
   <span class="hover-btn-content relative z-10 flex items-center gap-2.5">
     <svg
@@ -765,8 +788,7 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
       stroke-linejoin="round"
       aria-hidden="true"
     >
-      <circle cx="12" cy="12" r="9" />
-      <path d="M15 15l6 6m-6-6v4.5m0-4.5h4.5" />
+      <path d="M15 15l6 6m-6-6v4.5m0-4.5h4.5M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0z" />
     </svg>
     <span>Explore components</span>
     <svg
@@ -872,18 +894,25 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
   <!-- Content goes here -->
 </div>`;
       })()
-    : item.id === "radial-spotlight"
+    : item.id === "prisma-conic"
     ? `<!-- HTML + Tailwind CSS -->
 <div
-  class="relative flex min-h-[320px] w-full items-center justify-center overflow-hidden"
-  style="border-radius: ${cornerRadius}px; background: radial-gradient(circle at 50% 50%, ${accentColor} 0%, rgba(167, 139, 250, 0.4) 30%, rgba(98, 93, 232, 0.15) 50%, transparent 70%), #fbfbfa;"
+  class="relative min-h-[320px] w-full overflow-hidden bg-[#fbfbfa] dark:bg-[#111312]"
+  style="border-radius: ${cornerRadius}px;"
 >
-  <!-- Content goes here -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -inset-12 blur-3xl opacity-85"
+    style="background-image: ${getGradientCssImage(item.id, accentColor)};"
+  ></div>
+  <div class="relative z-10">
+    <!-- Content goes here -->
+  </div>
 </div>`
     : `<!-- HTML + Tailwind CSS -->
 <div
-  class="relative min-h-[320px] w-full overflow-hidden"
-  style="border-radius: ${cornerRadius}px; background: radial-gradient(circle at 20% 20%, ${accentColor} 0, transparent 38%), radial-gradient(circle at 80% 10%, #bfdbfe 0, transparent 38%), linear-gradient(135deg, #f8fafc, #eef2ff);"
+  class="relative min-h-[320px] w-full overflow-hidden bg-[#fbfbfa] dark:bg-[#111312]"
+  style="border-radius: ${cornerRadius}px; background-image: ${getGradientCssImage(item.id, accentColor)};"
 >
   <!-- Content goes here -->
 </div>`;
@@ -992,577 +1021,27 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
       </div>
 
       {/* 2. Full Live Interactive Canvas */}
-      <div
-        className="relative mt-8 flex min-h-[380px] sm:min-h-[460px] w-full items-center justify-center overflow-hidden border border-(--line) bg-(--surface-2) transition-all shadow-sm"
-        style={{
-          borderRadius: `${cornerRadius}px`,
-        }}
-      >
-        {isPopover ? (
-          <div className="group relative inline-flex items-center justify-center">
-            {/* Floating Hover Popover */}
-            <div
-              role="tooltip"
-              id="popover-tooltip"
-              className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2.5 -translate-x-1/2 translate-y-1.5 scale-95 opacity-0 transition-all duration-200 ease-out group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:scale-100 group-focus-within:opacity-100"
-            >
-              <div className="flex items-center gap-2 whitespace-nowrap rounded-xl bg-[#171918] px-3.5 py-1.5 text-xs font-medium text-white shadow-xl shadow-black/20 dark:bg-white dark:text-[#171918]">
-                <span className="size-2 rounded-full bg-[#10b981] animate-pulse" />
-                <span>Instant preview ready</span>
-                <span className="rounded bg-white/20 px-1.5 py-0.5 font-mono text-[10px] text-white/90 dark:bg-black/10 dark:text-black/80">
-                  ⌘P
-                </span>
-              </div>
-              <div className="absolute left-1/2 top-full -translate-x-1/2 -translate-y-0.5 border-4 border-transparent border-t-[#171918] dark:border-t-white" />
-            </div>
+      {(() => {
+        const Preview = item.component;
+        const isColorCustomized = accentColor !== defaultColor;
+        const isRadiusCustomized = cornerRadius !== defaultRadius;
 
-            {/* Action Button */}
-            <button
-              type="button"
-              aria-describedby="popover-tooltip"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:brightness-105 hover:shadow-lg active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2"
-              style={{
-                backgroundColor: accentColor,
-                borderRadius: `${cornerRadius}px`,
-                boxShadow: `0 4px 14px 0 color-mix(in srgb, ${accentColor} 25%, transparent)`,
-              }}
-            >
-              <svg
-                className="size-4"
-                width={16}
-                height={16}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M13 10V3L4 14h7v7l9-11h-7z"
-                />
-              </svg>
-              <span>Deploy project</span>
-            </button>
-          </div>
-        ) : isShimmer ? (
-          <button
-            type="button"
-            className="group relative inline-flex items-center justify-center gap-2 overflow-hidden px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:brightness-110 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2"
-            style={{
-              backgroundColor: accentColor,
-              borderRadius: `${cornerRadius}px`,
-              border: "1px solid rgba(255, 255, 255, 0.15)",
-              boxShadow: `0 4px 16px -2px color-mix(in srgb, ${accentColor} 30%, transparent)`,
-            }}
-          >
-            {/* Animated Sweeping Shimmer Sheen */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent"
-              style={{ animation: "shimmer-sweep 3s infinite ease-in-out" }}
-            />
-
-            {/* Sparkle Icon */}
-            <svg
-              className="size-4 text-(--lime) transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110"
-              width={16}
-              height={16}
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z" />
-            </svg>
-
-            <span>Explore features</span>
-
-            {/* Trailing Arrow */}
-            <svg
-              className="size-4 text-white/70 transition-transform duration-300 group-hover:translate-x-0.5"
-              width={16}
-              height={16}
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </button>
-        ) : isGlow ? (
-          <div className="group relative inline-flex items-center justify-center">
-            {/* Ambient Diffuse Glow Backdrop */}
-            <div
-              aria-hidden="true"
-              className="absolute -inset-0.5 opacity-65 blur-md transition-all duration-300 group-hover:opacity-100 group-hover:blur-lg"
-              style={{
-                borderRadius: `${cornerRadius + 2}px`,
-                background: `linear-gradient(90deg, ${accentColor}, #a855f7, #c7f36b)`,
-              }}
-            />
-
-            {/* Core Action Button */}
-            <button
-              type="button"
-              className="relative inline-flex items-center justify-center gap-2 bg-[#171918] px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#202421] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#625de8] dark:bg-[#111312] dark:hover:bg-[#181b19]"
-              style={{
-                borderRadius: `${cornerRadius}px`,
-                border: "1px solid rgba(255, 255, 255, 0.12)",
-              }}
-            >
-              <svg
-                className="size-4 text-(--lime) transition-transform duration-200 group-hover:scale-110"
-                width={16}
-                height={16}
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-              </svg>
-              <span>Get started now</span>
-              <svg
-                className="size-4 text-white/70 transition-transform duration-200 group-hover:translate-x-0.5"
-                width={16}
-                height={16}
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </button>
-          </div>
-        ) : isHover ? (
-          <button
-            type="button"
-            className="group relative inline-flex items-center justify-center gap-2.5 overflow-hidden bg-[#171918] px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-black/25 transition-all duration-300 hover:border-white/30 hover:shadow-lg hover:shadow-black/35 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#625de8] dark:bg-[#111312]"
-            style={{
-              borderRadius: `${cornerRadius}px`,
-              border: "1px solid rgba(255, 255, 255, 0.15)",
-            }}
-          >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 translate-y-full transition-transform duration-300 ease-out group-hover:translate-y-0"
-              style={{
-                borderRadius: `${cornerRadius}px`,
-                background: accentColor,
-              }}
-            />
-            <span className="relative z-10 flex items-center gap-2.5">
-              <svg
-                className="size-4 text-(--lime) transition-transform duration-300 group-hover:scale-110 group-hover:text-white"
-                width={16}
-                height={16}
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx={12} cy={12} r={9} />
-                <path d="M15 15l6 6m-6-6v4.5m0-4.5h4.5" />
-              </svg>
-              <span>Explore components</span>
-              <svg
-                className="size-4 text-white/70 transition-all duration-300 group-hover:translate-x-1 group-hover:text-white"
-                width={16}
-                height={16}
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </span>
-          </button>
-        ) : isButton ? (
-          <button
-            type="button"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#625de8] px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-[#625de8]/25 transition-all hover:brightness-105 hover:shadow-lg hover:shadow-[#625de8]/30 active:scale-[0.98]"
-            style={{
-              backgroundColor: accentColor,
-              borderRadius: `${cornerRadius}px`,
-              boxShadow: `0 4px 14px 0 color-mix(in srgb, ${accentColor} 25%, transparent)`,
-            }}
-          >
-            <span>Start building</span>
-            <svg
-              className="size-4"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
-              />
-            </svg>
-          </button>
-        ) : isCard ? (
-          item.id === "pricing-card" ? (
-            <div
-              className="w-full max-w-[300px] border bg-white p-5 shadow-sm transition-all duration-200 hover:shadow-md dark:bg-[#181b19]"
-              style={{
-                borderRadius: `${cornerRadius}px`,
-                borderColor: `color-mix(in srgb, ${accentColor} 38%, transparent)`,
-              }}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-[#555a57] dark:text-[#b6bcb8]">
-                  Pro Plan
-                </span>
-                <span
-                  className="rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold"
-                  style={{
-                    backgroundColor: `color-mix(in srgb, ${accentColor} 16%, transparent)`,
-                    color: accentColor,
-                  }}
-                >
-                  Popular
-                </span>
-              </div>
-              <div className="mt-2.5 flex items-baseline gap-1">
-                <span className="text-2xl font-extrabold tracking-tight text-[#171918] dark:text-[#f5f7f4]">
-                  $19
-                </span>
-                <span className="text-xs text-[#7b817d] dark:text-[#818982]">
-                  /mo
-                </span>
-              </div>
-              <ul className="mt-3.5 space-y-2 text-xs text-[#555a57] dark:text-[#b6bcb8]">
-                <li className="flex items-center gap-2">
-                  <svg
-                    className="size-3.5 shrink-0"
-                    style={{ color: accentColor }}
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2.5}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M20 6L9 17l-5-5" />
-                  </svg>
-                  <span>Unlimited components &amp; updates</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <svg
-                    className="size-3.5 shrink-0"
-                    style={{ color: accentColor }}
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2.5}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M20 6L9 17l-5-5" />
-                  </svg>
-                  <span>Commercial MIT license</span>
-                </li>
-              </ul>
-              <button
-                type="button"
-                className="mt-4 w-full rounded-xl px-4 py-2.5 text-xs font-semibold text-white transition-all hover:brightness-110 active:scale-[0.98]"
-                style={{ backgroundColor: accentColor }}
-              >
-                Get started
-              </button>
-            </div>
-          ) : item.id === "profile-card" ? (
-            <div
-              className="w-full max-w-[300px] border border-[#dfe2de] bg-white p-5 shadow-xs transition-all duration-200 hover:shadow-md dark:border-[#303531] dark:bg-[#181b19]"
-              style={{ borderRadius: `${cornerRadius}px` }}
-            >
-              <div className="flex items-center gap-3">
-                <div
-                  className="flex size-11 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white shadow-xs"
-                  style={{
-                    background: `linear-gradient(135deg, ${accentColor}, color-mix(in srgb, ${accentColor} 65%, #ffffff))`,
-                  }}
-                >
-                  AR
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="truncate text-sm font-bold text-[#171918] dark:text-[#f5f7f4]">
-                      Alex Rivera
-                    </h3>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#c7f36b]/35 px-2 py-0.5 text-[10px] font-semibold text-[#171918] dark:bg-[#c7f36b]/20 dark:text-[#c7f36b]">
-                      <span className="size-1.5 rounded-full bg-[#10b981]" />
-                      Available
-                    </span>
-                  </div>
-                  <p className="truncate text-xs text-[#555a57] dark:text-[#b6bcb8]">
-                    Design Engineer
-                  </p>
-                </div>
-              </div>
-              <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-[#f3f4f2] p-2.5 text-center dark:bg-[#202421]">
-                <div>
-                  <div className="text-xs font-bold text-[#171918] dark:text-[#f5f7f4]">42</div>
-                  <div className="text-[10px] text-[#7b817d] dark:text-[#818982]">Blocks</div>
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-[#171918] dark:text-[#f5f7f4]">1.8k</div>
-                  <div className="text-[10px] text-[#7b817d] dark:text-[#818982]">Stars</div>
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-[#171918] dark:text-[#f5f7f4]">MIT</div>
-                  <div className="text-[10px] text-[#7b817d] dark:text-[#818982]">License</div>
-                </div>
-              </div>
-            </div>
-          ) : item.id === "stat-card" ? (
-            <div
-              className="w-full max-w-[300px] border border-[#dfe2de] bg-white p-5 shadow-xs transition-all duration-200 hover:shadow-md dark:border-[#303531] dark:bg-[#181b19]"
-              style={{ borderRadius: `${cornerRadius}px` }}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-medium text-[#555a57] dark:text-[#b6bcb8]">
-                  Monthly Active Users
-                </span>
-                <span className="rounded-full bg-[#c7f36b]/40 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#171918] dark:bg-[#c7f36b]/20 dark:text-[#c7f36b]">
-                  +18.4%
-                </span>
-              </div>
-              <div className="mt-2.5 flex items-end justify-between gap-4">
-                <div>
-                  <div className="text-2xl font-extrabold tracking-tight text-[#171918] dark:text-[#f5f7f4]">
-                    24,890
-                  </div>
-                  <p className="mt-1 text-[11px] text-[#7b817d] dark:text-[#818982]">
-                    vs. previous 30 days
-                  </p>
-                </div>
-                <div className="flex h-10 items-end gap-1" aria-hidden="true">
-                  {[35, 55, 45, 70, 60, 88, 100].map((height, idx, arr) => (
-                    <span
-                      key={idx}
-                      className="w-1.5 rounded-full transition-all"
-                      style={{
-                        height: `${height}%`,
-                        backgroundColor:
-                          idx === arr.length - 1
-                            ? accentColor
-                            : `color-mix(in srgb, ${accentColor} 25%, transparent)`,
-                      }}
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div
-              className="group w-full max-w-[300px] border border-[#dfe2de] bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-[#303531] dark:bg-[#181b19]"
-              style={{ borderRadius: `${cornerRadius}px` }}
-            >
-              <div className="flex items-center justify-between gap-3">
-                <div
-                  className="flex size-9 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105"
-                  style={{
-                    backgroundColor: `color-mix(in srgb, ${accentColor} 16%, transparent)`,
-                    color: accentColor,
-                  }}
-                >
-                  <svg
-                    className="size-4.5"
-                    width={18}
-                    height={18}
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-                  </svg>
-                </div>
-                <span className="rounded-full bg-[#f3f4f2] px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#555a57] dark:bg-[#202421] dark:text-[#b6bcb8]">
-                  Core
-                </span>
-              </div>
-              <h3 className="mt-3.5 text-sm font-bold tracking-tight text-[#171918] dark:text-[#f5f7f4]">
-                Zero-config builds
-              </h3>
-              <p className="mt-1 text-xs leading-relaxed text-[#555a57] dark:text-[#b6bcb8]">
-                Copy clean HTML and CSS blocks straight into your project with zero runtime overhead.
-              </p>
-            </div>
-          )
-        ) : isEffect ? (
-          item.id === "pulse-beacon" ? (
-            <div
-              className="inline-flex items-center gap-2.5 border border-[#dfe2de] bg-white px-4 py-2 shadow-xs dark:border-[#303531] dark:bg-[#181b19]"
-              style={{ borderRadius: `${cornerRadius}px` }}
-            >
-              <span className="relative flex size-2.5">
-                <span
-                  className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-75"
-                  style={{ backgroundColor: accentColor }}
-                />
-                <span
-                  className="relative inline-flex size-2.5 rounded-full"
-                  style={{ backgroundColor: accentColor }}
-                />
-              </span>
-              <span className="text-xs font-semibold text-[#171918] dark:text-[#f5f7f4]">
-                Systems Operational
-              </span>
-            </div>
-          ) : item.id === "gradient-border" ? (
-            <div
-              className="group relative w-full max-w-[280px] p-[1.5px] shadow-sm transition-all duration-300 hover:shadow-lg"
-              style={{
-                borderRadius: `${cornerRadius}px`,
-                background: `linear-gradient(90deg, ${accentColor}, #a855f7, #c7f36b)`,
-              }}
-            >
-              <div
-                className="bg-white p-4 dark:bg-[#181b19]"
-                style={{ borderRadius: `${Math.max(cornerRadius - 1.5, 0)}px` }}
-              >
-                <span
-                  className="font-mono text-[10px] font-semibold uppercase tracking-wider"
-                  style={{ color: accentColor }}
-                >
-                  HIGHLIGHT
-                </span>
-                <h3 className="mt-1 text-sm font-bold text-[#171918] dark:text-[#f5f7f4]">
-                  Iridescent Frame
-                </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#555a57] dark:text-[#b6bcb8]">
-                  Crisp multi-stop gradient border with subtle ambient glow.
-                </p>
-              </div>
-            </div>
-          ) : item.id === "text-shimmer" ? (
-            <div
-              className="inline-flex items-center border border-[#dfe2de] bg-white px-5 py-2.5 shadow-2xs dark:border-[#303531] dark:bg-[#181b19]"
-              style={{ borderRadius: `${cornerRadius}px` }}
-            >
-              <span
-                className="bg-clip-text text-base font-bold tracking-tight text-transparent"
-                style={{
-                  backgroundImage: `linear-gradient(110deg, #555a57 42%, ${accentColor} 50%, #555a57 58%)`,
-                  backgroundSize: "220% 100%",
-                  animation: "text-shimmer 2.8s linear infinite",
-                }}
-              >
-                Introducing Shapecrate v2
-              </span>
-            </div>
-          ) : (
-            <div className="relative flex items-center justify-center p-6">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -left-2 -top-1 size-24 rounded-full blur-xl opacity-55"
-                style={{ backgroundColor: accentColor }}
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-1 -right-2 size-24 rounded-full bg-[#c7f36b]/55 blur-xl"
-              />
-              <div
-                className="relative w-full max-w-[280px] border border-white/50 bg-white/60 p-5 shadow-lg backdrop-blur-md transition-all duration-200 hover:bg-white/75 dark:border-white/15 dark:bg-white/10 dark:hover:bg-white/15"
-                style={{ borderRadius: `${cornerRadius}px` }}
-              >
-                <div
-                  className="text-xs font-semibold uppercase tracking-wider"
-                  style={{ color: accentColor }}
-                >
-                  Glassmorphism
-                </div>
-                <div className="mt-1 text-sm font-bold text-[#171918] dark:text-[#f5f7f4]">
-                  Frosted Glass
-                </div>
-                <p className="mt-1 text-xs text-[#555a57] dark:text-[#b6bcb8]">
-                  Backdrop blur with crisp translucent border
-                </p>
-              </div>
-            </div>
-          )
-        ) : item.category === "backgrounds" ? (
-          (() => {
-            const bg = getBackgroundPattern(item.id, accentColor);
-            return (
-              <div className="relative flex h-full min-h-[380px] sm:min-h-[460px] w-full items-center justify-center bg-[#fbfbfa] dark:bg-[#111312] transition-colors">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    backgroundImage: bg.backgroundImage,
-                    backgroundSize: bg.backgroundSize,
-                    maskImage: bg.maskImage,
-                    WebkitMaskImage: bg.maskImage,
-                  }}
-                />
-                {bg.glowBackground ? (
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0"
-                    style={{ background: bg.glowBackground }}
-                  />
-                ) : null}
-                <div className="relative z-10 flex flex-col items-center gap-2 rounded-2xl border border-(--line) bg-(--surface)/85 px-5 py-3 text-center backdrop-blur-md shadow-xs">
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-(--accent)">
-                    {item.title}
-                  </span>
-                  <p className="text-xs text-(--ink-2)">
-                    Drop your hero, card, or section content right on top.
-                  </p>
-                </div>
-              </div>
-            );
-          })()
-        ) : item.id === "radial-spotlight" ? (
+        return (
           <div
-            className="absolute inset-0 w-full h-full flex items-center justify-center bg-[#fbfbfa]"
-            style={{
-              background: `radial-gradient(circle at 50% 50%, ${accentColor} 0%, rgba(167, 139, 250, 0.4) 30%, rgba(98, 93, 232, 0.15) 50%, transparent 70%), #fbfbfa`,
-            }}
-          />
-        ) : (
-          <div
-            className="absolute inset-0 w-full h-full"
-            style={{
-              background: `radial-gradient(circle at 20% 20%, ${accentColor} 0, transparent 40%), radial-gradient(circle at 80% 15%, #bfdbfe 0, transparent 42%), linear-gradient(135deg, #f8fafc, #eef2ff)`,
-            }}
-          />
-        )}
-      </div>
+            className="relative mt-8 flex min-h-[380px] sm:min-h-[460px] w-full items-center justify-center overflow-hidden rounded-3xl border border-(--line) bg-(--surface-2) p-6 transition-all shadow-sm"
+            style={
+              isFullCanvas && isRadiusCustomized
+                ? { borderRadius: `${cornerRadius}px` }
+                : undefined
+            }
+          >
+            <Preview
+              accentColor={isColorCustomized ? accentColor : undefined}
+              cornerRadius={isRadiusCustomized ? cornerRadius : undefined}
+            />
+          </div>
+        );
+      })()}
 
       {/* 3. Middle Section: Code Viewer (Left) & Playground (Right) */}
       <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">

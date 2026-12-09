@@ -1,36 +1,47 @@
 import React from "react";
-import type { ComponentItem } from "../../types";
+import type { ComponentItem, ComponentPreviewProps } from "../../types";
 
-export interface CheckerWeaveProps {
+export interface CheckerWeaveProps extends ComponentPreviewProps {
   children?: React.ReactNode;
   className?: string;
 }
 
-const CHECKER_STYLE = {
-  backgroundImage:
-    "conic-gradient(rgba(98, 93, 232, 0.1) 90deg, transparent 90deg 180deg, rgba(98, 93, 232, 0.1) 180deg 270deg, transparent 270deg)",
-  backgroundSize: "24px 24px",
-};
+function getCheckerStyle(accentColor?: string) {
+  const tile = accentColor
+    ? `color-mix(in srgb, ${accentColor} 11%, transparent)`
+    : "rgba(98, 93, 232, 0.1)";
+  return {
+    backgroundImage: `conic-gradient(${tile} 90deg, transparent 90deg 180deg, ${tile} 180deg 270deg, transparent 270deg)`,
+    backgroundSize: "24px 24px",
+  };
+}
 
 export function CheckerWeave({
   children,
   className = "",
+  accentColor,
+  cornerRadius,
 }: CheckerWeaveProps) {
   return (
     <div
       className={`relative min-h-[320px] w-full overflow-hidden rounded-3xl bg-[#fbfbfa] dark:bg-[#111312] transition-colors ${className}`}
-      style={CHECKER_STYLE}
+      style={{
+        ...getCheckerStyle(accentColor),
+        borderRadius: cornerRadius !== undefined ? `${cornerRadius}px` : undefined,
+      }}
     >
       {children ? <div className="relative z-10">{children}</div> : null}
     </div>
   );
 }
 
-export function CheckerWeavePreview() {
+export function CheckerWeavePreview({
+  accentColor,
+}: ComponentPreviewProps = {}) {
   return (
     <div
       className="absolute inset-0 bg-[#fbfbfa] dark:bg-[#111312] transition-colors"
-      style={CHECKER_STYLE}
+      style={getCheckerStyle(accentColor)}
     />
   );
 }

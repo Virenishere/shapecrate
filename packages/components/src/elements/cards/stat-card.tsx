@@ -1,7 +1,7 @@
 import React from "react";
-import type { ComponentItem } from "../../types";
+import type { ComponentItem, ComponentPreviewProps } from "../../types";
 
-export interface StatCardProps {
+export interface StatCardProps extends ComponentPreviewProps {
   label?: string;
   value?: string;
   delta?: string;
@@ -17,10 +17,15 @@ export function StatCard({
   delta = "+18.4%",
   subtitle = "vs. previous 30 days",
   className = "",
+  accentColor,
+  cornerRadius,
 }: StatCardProps) {
   return (
     <div
       className={`w-full max-w-[300px] rounded-2xl border border-[#dfe2de] bg-white p-4 shadow-xs transition-all duration-200 hover:border-[#625de8]/40 hover:shadow-md dark:border-[#303531] dark:bg-[#181b19] ${className}`}
+      style={
+        cornerRadius !== undefined ? { borderRadius: `${cornerRadius}px` } : undefined
+      }
     >
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs font-medium text-[#555a57] dark:text-[#b6bcb8]">
@@ -50,7 +55,17 @@ export function StatCard({
                   ? "bg-[#625de8] dark:bg-[#918df4]"
                   : "bg-[#dcdafe] dark:bg-[#312e65]"
               }`}
-              style={{ height: `${height}%` }}
+              style={{
+                height: `${height}%`,
+                ...(accentColor
+                  ? {
+                      backgroundColor:
+                        idx === BAR_HEIGHTS.length - 1
+                          ? accentColor
+                          : `color-mix(in srgb, ${accentColor} 25%, transparent)`,
+                    }
+                  : {}),
+              }}
             />
           ))}
         </div>
@@ -59,8 +74,8 @@ export function StatCard({
   );
 }
 
-export function StatCardPreview() {
-  return <StatCard />;
+export function StatCardPreview(props: ComponentPreviewProps = {}) {
+  return <StatCard {...props} />;
 }
 
 export const statCard: ComponentItem = {

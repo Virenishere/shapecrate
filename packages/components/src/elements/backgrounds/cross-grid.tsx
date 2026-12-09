@@ -1,37 +1,53 @@
 import React from "react";
-import type { ComponentItem } from "../../types";
+import type { ComponentItem, ComponentPreviewProps } from "../../types";
 
-export interface CrossGridProps {
+export interface CrossGridProps extends ComponentPreviewProps {
   children?: React.ReactNode;
   className?: string;
 }
 
-const BLUEPRINT_STYLE = {
-  backgroundImage: [
-    "linear-gradient(to right, rgba(98, 93, 232, 0.22) 1px, transparent 1px)",
-    "linear-gradient(to bottom, rgba(98, 93, 232, 0.22) 1px, transparent 1px)",
-    "linear-gradient(to right, rgba(98, 93, 232, 0.1) 1px, transparent 1px)",
-    "linear-gradient(to bottom, rgba(98, 93, 232, 0.1) 1px, transparent 1px)",
-  ].join(", "),
-  backgroundSize: "80px 80px, 80px 80px, 20px 20px, 20px 20px",
-};
+function getBlueprintStyle(accentColor?: string) {
+  const major = accentColor
+    ? `color-mix(in srgb, ${accentColor} 22%, transparent)`
+    : "rgba(98, 93, 232, 0.22)";
+  const minor = accentColor
+    ? `color-mix(in srgb, ${accentColor} 10%, transparent)`
+    : "rgba(98, 93, 232, 0.1)";
+  return {
+    backgroundImage: [
+      `linear-gradient(to right, ${major} 1px, transparent 1px)`,
+      `linear-gradient(to bottom, ${major} 1px, transparent 1px)`,
+      `linear-gradient(to right, ${minor} 1px, transparent 1px)`,
+      `linear-gradient(to bottom, ${minor} 1px, transparent 1px)`,
+    ].join(", "),
+    backgroundSize: "80px 80px, 80px 80px, 20px 20px, 20px 20px",
+  };
+}
 
-export function CrossGrid({ children, className = "" }: CrossGridProps) {
+export function CrossGrid({
+  children,
+  className = "",
+  accentColor,
+  cornerRadius,
+}: CrossGridProps) {
   return (
     <div
       className={`relative min-h-[320px] w-full overflow-hidden rounded-3xl bg-[#fbfbfa] dark:bg-[#111312] transition-colors ${className}`}
-      style={BLUEPRINT_STYLE}
+      style={{
+        ...getBlueprintStyle(accentColor),
+        borderRadius: cornerRadius !== undefined ? `${cornerRadius}px` : undefined,
+      }}
     >
       {children ? <div className="relative z-10">{children}</div> : null}
     </div>
   );
 }
 
-export function CrossGridPreview() {
+export function CrossGridPreview({ accentColor }: ComponentPreviewProps = {}) {
   return (
     <div
       className="absolute inset-0 bg-[#fbfbfa] dark:bg-[#111312] transition-colors"
-      style={BLUEPRINT_STYLE}
+      style={getBlueprintStyle(accentColor)}
     />
   );
 }

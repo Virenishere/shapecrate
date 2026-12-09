@@ -1,7 +1,7 @@
 import React from "react";
-import type { ComponentItem } from "../../types";
+import type { ComponentItem, ComponentPreviewProps } from "../../types";
 
-export interface TextShimmerProps {
+export interface TextShimmerProps extends ComponentPreviewProps {
   text?: string;
   className?: string;
 }
@@ -9,12 +9,26 @@ export interface TextShimmerProps {
 export function TextShimmer({
   text = "Introducing Shapecrate v2",
   className = "",
+  accentColor,
+  cornerRadius,
 }: TextShimmerProps) {
   return (
-    <div className="inline-flex items-center rounded-full border border-[#dfe2de] bg-white px-4 py-2 shadow-2xs dark:border-[#303531] dark:bg-[#181b19]">
+    <div
+      className="inline-flex items-center rounded-full border border-[#dfe2de] bg-white px-4 py-2 shadow-2xs dark:border-[#303531] dark:bg-[#181b19]"
+      style={
+        cornerRadius !== undefined ? { borderRadius: `${cornerRadius}px` } : undefined
+      }
+    >
       <span
         className={`bg-[linear-gradient(110deg,#555a57,42%,#625de8,50%,#555a57,58%)] bg-[length:220%_100%] bg-clip-text text-sm font-bold tracking-tight text-transparent dark:bg-[linear-gradient(110deg,#b6bcb8,42%,#ffffff,50%,#b6bcb8,58%)] ${className}`}
-        style={{ animation: "text-shimmer 2.8s linear infinite" }}
+        style={{
+          animation: "text-shimmer 2.8s linear infinite",
+          ...(accentColor
+            ? {
+                backgroundImage: `linear-gradient(110deg, #6b7280 42%, ${accentColor} 50%, #6b7280 58%)`,
+              }
+            : {}),
+        }}
       >
         {text}
       </span>
@@ -22,8 +36,8 @@ export function TextShimmer({
   );
 }
 
-export function TextShimmerPreview() {
-  return <TextShimmer />;
+export function TextShimmerPreview(props: ComponentPreviewProps = {}) {
+  return <TextShimmer {...props} />;
 }
 
 export const textShimmer: ComponentItem = {

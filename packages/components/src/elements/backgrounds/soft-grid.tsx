@@ -1,19 +1,33 @@
 import React from "react";
-import type { ComponentItem } from "../../types";
+import type { ComponentItem, ComponentPreviewProps } from "../../types";
 
-export interface SoftGridProps {
+export interface SoftGridProps extends ComponentPreviewProps {
   children?: React.ReactNode;
   className?: string;
 }
 
-export function SoftGrid({ children, className = "" }: SoftGridProps) {
+function getSoftGridStyle(accentColor?: string) {
+  const line = accentColor
+    ? `color-mix(in srgb, ${accentColor} 24%, transparent)`
+    : "rgba(99, 102, 241, 0.22)";
+  return {
+    backgroundImage: `linear-gradient(to right, ${line} 1px, transparent 1px), linear-gradient(to bottom, ${line} 1px, transparent 1px)`,
+    backgroundSize: "24px 24px",
+  };
+}
+
+export function SoftGrid({
+  children,
+  className = "",
+  accentColor,
+  cornerRadius,
+}: SoftGridProps) {
   return (
     <div
       className={`relative min-h-[320px] w-full overflow-hidden rounded-3xl bg-[#fbfbfa] dark:bg-[#111312] transition-colors ${className}`}
       style={{
-        backgroundImage:
-          "linear-gradient(to right, rgba(99, 102, 241, 0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(99, 102, 241, 0.22) 1px, transparent 1px)",
-        backgroundSize: "24px 24px",
+        ...getSoftGridStyle(accentColor),
+        borderRadius: cornerRadius !== undefined ? `${cornerRadius}px` : undefined,
       }}
     >
       {children ? <div className="relative z-10">{children}</div> : null}
@@ -21,15 +35,11 @@ export function SoftGrid({ children, className = "" }: SoftGridProps) {
   );
 }
 
-export function SoftGridPreview() {
+export function SoftGridPreview({ accentColor }: ComponentPreviewProps = {}) {
   return (
     <div
       className="absolute inset-0 bg-[#fbfbfa] dark:bg-[#111312] transition-colors"
-      style={{
-        backgroundImage:
-          "linear-gradient(to right, rgba(99, 102, 241, 0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(99, 102, 241, 0.22) 1px, transparent 1px)",
-        backgroundSize: "22px 22px",
-      }}
+      style={getSoftGridStyle(accentColor)}
     />
   );
 }

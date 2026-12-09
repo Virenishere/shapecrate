@@ -52,7 +52,11 @@ export default async function Image({
     item?.id === "horizon-glow" ||
     item?.id === "concentric-rings" ||
     item?.id === "checker-weave";
-  const isSpotlight = item?.id === "radial-spotlight" || isMeshOrGlow;
+  const isSpotlight =
+    item?.id === "radial-spotlight" ||
+    isMeshOrGlow ||
+    item?.id === "sunset-glow" ||
+    item?.id === "prisma-conic";
 
   return new ImageResponse(
     (

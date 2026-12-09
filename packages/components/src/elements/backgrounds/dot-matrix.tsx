@@ -1,19 +1,33 @@
 import React from "react";
-import type { ComponentItem } from "../../types";
+import type { ComponentItem, ComponentPreviewProps } from "../../types";
 
-export interface DotMatrixProps {
+export interface DotMatrixProps extends ComponentPreviewProps {
   children?: React.ReactNode;
   className?: string;
 }
 
-export function DotMatrix({ children, className = "" }: DotMatrixProps) {
+function getDotMatrixStyle(accentColor?: string) {
+  const dot = accentColor
+    ? `color-mix(in srgb, ${accentColor} 38%, transparent)`
+    : "rgba(98, 93, 232, 0.35)";
+  return {
+    backgroundImage: `radial-gradient(circle, ${dot} 1.25px, transparent 1.25px)`,
+    backgroundSize: "20px 20px",
+  };
+}
+
+export function DotMatrix({
+  children,
+  className = "",
+  accentColor,
+  cornerRadius,
+}: DotMatrixProps) {
   return (
     <div
       className={`relative min-h-[320px] w-full overflow-hidden rounded-3xl bg-[#fbfbfa] dark:bg-[#111312] transition-colors ${className}`}
       style={{
-        backgroundImage:
-          "radial-gradient(circle, rgba(98, 93, 232, 0.35) 1.25px, transparent 1.25px)",
-        backgroundSize: "20px 20px",
+        ...getDotMatrixStyle(accentColor),
+        borderRadius: cornerRadius !== undefined ? `${cornerRadius}px` : undefined,
       }}
     >
       {children ? <div className="relative z-10">{children}</div> : null}
@@ -21,15 +35,11 @@ export function DotMatrix({ children, className = "" }: DotMatrixProps) {
   );
 }
 
-export function DotMatrixPreview() {
+export function DotMatrixPreview({ accentColor }: ComponentPreviewProps = {}) {
   return (
     <div
       className="absolute inset-0 bg-[#fbfbfa] dark:bg-[#111312] transition-colors"
-      style={{
-        backgroundImage:
-          "radial-gradient(circle, rgba(98, 93, 232, 0.35) 1.25px, transparent 1.25px)",
-        backgroundSize: "20px 20px",
-      }}
+      style={getDotMatrixStyle(accentColor)}
     />
   );
 }

@@ -1,38 +1,50 @@
 import React from "react";
-import type { ComponentItem } from "../../types";
+import type { ComponentItem, ComponentPreviewProps } from "../../types";
 
-export interface IsometricGridProps {
+export interface IsometricGridProps extends ComponentPreviewProps {
   children?: React.ReactNode;
   className?: string;
 }
 
-const ISOMETRIC_STYLE = {
-  backgroundImage: [
-    "linear-gradient(30deg, rgba(98, 93, 232, 0.16) 1px, transparent 1px)",
-    "linear-gradient(-30deg, rgba(98, 93, 232, 0.16) 1px, transparent 1px)",
-  ].join(", "),
-  backgroundSize: "32px 32px",
-};
+function getIsometricStyle(accentColor?: string) {
+  const line = accentColor
+    ? `color-mix(in srgb, ${accentColor} 18%, transparent)`
+    : "rgba(98, 93, 232, 0.16)";
+  return {
+    backgroundImage: [
+      `linear-gradient(30deg, ${line} 1px, transparent 1px)`,
+      `linear-gradient(-30deg, ${line} 1px, transparent 1px)`,
+    ].join(", "),
+    backgroundSize: "32px 32px",
+  };
+}
 
 export function IsometricGrid({
   children,
   className = "",
+  accentColor,
+  cornerRadius,
 }: IsometricGridProps) {
   return (
     <div
       className={`relative min-h-[320px] w-full overflow-hidden rounded-3xl bg-[#fbfbfa] dark:bg-[#111312] transition-colors ${className}`}
-      style={ISOMETRIC_STYLE}
+      style={{
+        ...getIsometricStyle(accentColor),
+        borderRadius: cornerRadius !== undefined ? `${cornerRadius}px` : undefined,
+      }}
     >
       {children ? <div className="relative z-10">{children}</div> : null}
     </div>
   );
 }
 
-export function IsometricGridPreview() {
+export function IsometricGridPreview({
+  accentColor,
+}: ComponentPreviewProps = {}) {
   return (
     <div
       className="absolute inset-0 bg-[#fbfbfa] dark:bg-[#111312] transition-colors"
-      style={ISOMETRIC_STYLE}
+      style={getIsometricStyle(accentColor)}
     />
   );
 }

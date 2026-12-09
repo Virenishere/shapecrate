@@ -1,7 +1,7 @@
 import React from "react";
-import type { ComponentItem } from "../../types";
+import type { ComponentItem, ComponentPreviewProps } from "../../types";
 
-export interface GradientBorderProps {
+export interface GradientBorderProps extends ComponentPreviewProps {
   title?: string;
   description?: string;
   className?: string;
@@ -11,13 +11,35 @@ export function GradientBorder({
   title = "Iridescent Frame",
   description = "Crisp multi-stop gradient border with subtle ambient glow.",
   className = "",
+  accentColor,
+  cornerRadius,
 }: GradientBorderProps) {
   return (
     <div
       className={`group relative w-full max-w-[270px] rounded-2xl bg-gradient-to-r from-[#625de8] via-[#a855f7] to-[#c7f36b] p-[1.5px] shadow-sm transition-all duration-300 hover:shadow-lg hover:shadow-[#625de8]/20 ${className}`}
+      style={
+        accentColor || cornerRadius !== undefined
+          ? {
+              ...(accentColor
+                ? { background: `linear-gradient(90deg, ${accentColor}, #a855f7, #c7f36b)` }
+                : {}),
+              ...(cornerRadius !== undefined ? { borderRadius: `${cornerRadius}px` } : {}),
+            }
+          : undefined
+      }
     >
-      <div className="rounded-[14.5px] bg-white p-4 dark:bg-[#181b19]">
-        <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#625de8] dark:text-[#918df4]">
+      <div
+        className="rounded-[14.5px] bg-white p-4 dark:bg-[#181b19]"
+        style={
+          cornerRadius !== undefined
+            ? { borderRadius: `${Math.max(cornerRadius - 1.5, 0)}px` }
+            : undefined
+        }
+      >
+        <span
+          className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#625de8] dark:text-[#918df4]"
+          style={accentColor ? { color: accentColor } : undefined}
+        >
           HIGHLIGHT
         </span>
         <h3 className="mt-1 text-sm font-bold text-[#171918] dark:text-[#f5f7f4]">
@@ -31,8 +53,8 @@ export function GradientBorder({
   );
 }
 
-export function GradientBorderPreview() {
-  return <GradientBorder />;
+export function GradientBorderPreview(props: ComponentPreviewProps = {}) {
+  return <GradientBorder {...props} />;
 }
 
 export const gradientBorder: ComponentItem = {

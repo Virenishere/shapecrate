@@ -1,8 +1,9 @@
 import React from "react";
-import type { ComponentItem } from "../../types";
+import type { ComponentItem, ComponentPreviewProps } from "../../types";
 
 export interface ShimmerButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+    ComponentPreviewProps {
   children?: React.ReactNode;
   icon?: React.ReactNode;
   className?: string;
@@ -16,12 +17,20 @@ export function ShimmerButton({
   children = "Explore features",
   icon,
   className = "",
+  accentColor,
+  cornerRadius,
+  style,
   ...props
 }: ShimmerButtonProps) {
   return (
     <button
       type="button"
       className={`group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl border border-white/15 bg-[#171918] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-black/20 transition-all duration-300 hover:border-white/30 hover:bg-[#202421] hover:shadow-xl hover:shadow-black/30 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171918] dark:border-white/20 dark:bg-[#181b19] dark:hover:bg-[#232724] dark:focus-visible:outline-white ${className}`}
+      style={{
+        ...(accentColor ? { backgroundColor: accentColor } : {}),
+        ...(cornerRadius !== undefined ? { borderRadius: `${cornerRadius}px` } : {}),
+        ...style,
+      }}
       {...props}
     >
       {/* Animated Sweeping Shimmer Sheen */}
@@ -72,8 +81,8 @@ export function ShimmerButton({
   );
 }
 
-export function ShimmerButtonPreview() {
-  return <ShimmerButton />;
+export function ShimmerButtonPreview(props: ComponentPreviewProps = {}) {
+  return <ShimmerButton {...props} />;
 }
 
 export const shimmerButton: ComponentItem = {

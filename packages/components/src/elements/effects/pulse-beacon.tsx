@@ -1,7 +1,7 @@
 import React from "react";
-import type { ComponentItem } from "../../types";
+import type { ComponentItem, ComponentPreviewProps } from "../../types";
 
-export interface PulseBeaconProps {
+export interface PulseBeaconProps extends ComponentPreviewProps {
   label?: string;
   className?: string;
 }
@@ -9,14 +9,25 @@ export interface PulseBeaconProps {
 export function PulseBeacon({
   label = "Systems Operational",
   className = "",
+  accentColor,
+  cornerRadius,
 }: PulseBeaconProps) {
   return (
     <div
       className={`inline-flex items-center gap-2.5 rounded-full border border-[#dfe2de] bg-white px-4 py-2 shadow-xs dark:border-[#303531] dark:bg-[#181b19] ${className}`}
+      style={
+        cornerRadius !== undefined ? { borderRadius: `${cornerRadius}px` } : undefined
+      }
     >
       <span className="relative flex size-2.5">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10b981] opacity-75" />
-        <span className="relative inline-flex size-2.5 rounded-full bg-[#10b981]" />
+        <span
+          className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#10b981] opacity-75"
+          style={accentColor ? { backgroundColor: accentColor } : undefined}
+        />
+        <span
+          className="relative inline-flex size-2.5 rounded-full bg-[#10b981]"
+          style={accentColor ? { backgroundColor: accentColor } : undefined}
+        />
       </span>
       <span className="text-xs font-semibold text-[#171918] dark:text-[#f5f7f4]">
         {label}
@@ -25,8 +36,8 @@ export function PulseBeacon({
   );
 }
 
-export function PulseBeaconPreview() {
-  return <PulseBeacon />;
+export function PulseBeaconPreview(props: ComponentPreviewProps = {}) {
+  return <PulseBeacon {...props} />;
 }
 
 export const pulseBeacon: ComponentItem = {

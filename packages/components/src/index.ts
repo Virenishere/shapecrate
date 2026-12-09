@@ -1,7 +1,25 @@
 export * from "./types";
 
-export { auroraGradient, AuroraGradientPreview } from "./elements/gradients/aurora-gradient";
-export { radialSpotlight, RadialSpotlightPreview } from "./elements/gradients/radial-spotlight";
+export {
+  auroraGradient,
+  AuroraGradientPreview,
+  AuroraGradient,
+} from "./elements/gradients/aurora-gradient";
+export {
+  radialSpotlight,
+  RadialSpotlightPreview,
+  RadialSpotlight,
+} from "./elements/gradients/radial-spotlight";
+export {
+  sunsetGlow,
+  SunsetGlowPreview,
+  SunsetGlow,
+} from "./elements/gradients/sunset-glow";
+export {
+  prismaConic,
+  PrismaConicPreview,
+  PrismaConic,
+} from "./elements/gradients/prisma-conic";
 export { softGrid, SoftGridPreview, SoftGrid } from "./elements/backgrounds/soft-grid";
 export { dotMatrix, DotMatrixPreview, DotMatrix } from "./elements/backgrounds/dot-matrix";
 export {
@@ -68,6 +86,8 @@ export {
 
 import { auroraGradient } from "./elements/gradients/aurora-gradient";
 import { radialSpotlight } from "./elements/gradients/radial-spotlight";
+import { sunsetGlow } from "./elements/gradients/sunset-glow";
+import { prismaConic } from "./elements/gradients/prisma-conic";
 import { softGrid } from "./elements/backgrounds/soft-grid";
 import { dotMatrix } from "./elements/backgrounds/dot-matrix";
 import { spotlightGrid } from "./elements/backgrounds/spotlight-grid";
@@ -119,6 +139,8 @@ export const componentsRegistry: ComponentItem[] = [
   pulseBeacon,
   gradientBorder,
   textShimmer,
-  // auroraGradient,
-  // radialSpotlight,
+  auroraGradient,
+  radialSpotlight,
+  sunsetGlow,
+  prismaConic,
 ];

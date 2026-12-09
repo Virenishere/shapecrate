@@ -1,7 +1,7 @@
 import React from "react";
-import type { ComponentItem } from "../../types";
+import type { ComponentItem, ComponentPreviewProps } from "../../types";
 
-export interface FeatureCardProps {
+export interface FeatureCardProps extends ComponentPreviewProps {
   title?: string;
   description?: string;
   badge?: string;
@@ -13,13 +13,28 @@ export function FeatureCard({
   description = "Copy clean HTML and CSS blocks straight into your project with zero runtime overhead.",
   badge = "Core",
   className = "",
+  accentColor,
+  cornerRadius,
 }: FeatureCardProps) {
   return (
     <div
       className={`group w-full max-w-[300px] rounded-2xl border border-[#dfe2de] bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#625de8]/50 hover:shadow-md dark:border-[#303531] dark:bg-[#181b19] ${className}`}
+      style={
+        cornerRadius !== undefined ? { borderRadius: `${cornerRadius}px` } : undefined
+      }
     >
       <div className="flex items-center justify-between gap-3">
-        <div className="flex size-9 items-center justify-center rounded-xl bg-[#dcdafe] text-[#625de8] transition-transform duration-200 group-hover:scale-105 dark:bg-[#312e65] dark:text-[#918df4]">
+        <div
+          className="flex size-9 items-center justify-center rounded-xl bg-[#dcdafe] text-[#625de8] transition-transform duration-200 group-hover:scale-105 dark:bg-[#312e65] dark:text-[#918df4]"
+          style={
+            accentColor
+              ? {
+                  backgroundColor: `color-mix(in srgb, ${accentColor} 16%, transparent)`,
+                  color: accentColor,
+                }
+              : undefined
+          }
+        >
           <svg
             className="size-4.5"
             width={18}
@@ -50,8 +65,8 @@ export function FeatureCard({
   );
 }
 
-export function FeatureCardPreview() {
-  return <FeatureCard />;
+export function FeatureCardPreview(props: ComponentPreviewProps = {}) {
+  return <FeatureCard {...props} />;
 }
 
 export const featureCard: ComponentItem = {

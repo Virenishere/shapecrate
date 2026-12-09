@@ -1,8 +1,9 @@
 import React from "react";
-import type { ComponentItem } from "../../types";
+import type { ComponentItem, ComponentPreviewProps } from "../../types";
 
 export interface GlowButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+    ComponentPreviewProps {
   children?: React.ReactNode;
   icon?: React.ReactNode;
   className?: string;
@@ -16,6 +17,9 @@ export function GlowButton({
   children = "Get started now",
   icon,
   className = "",
+  accentColor,
+  cornerRadius,
+  style,
   ...props
 }: GlowButtonProps) {
   return (
@@ -24,12 +28,28 @@ export function GlowButton({
       <div
         aria-hidden="true"
         className="absolute -inset-0.5 rounded-xl bg-gradient-to-r from-[#625de8] via-[#a855f7] to-[#c7f36b] opacity-60 blur-md transition-all duration-300 group-hover:opacity-100 group-hover:blur-lg"
+        style={
+          accentColor || cornerRadius !== undefined
+            ? {
+                ...(accentColor
+                  ? { background: `linear-gradient(90deg, ${accentColor}, #a855f7, #c7f36b)` }
+                  : {}),
+                ...(cornerRadius !== undefined
+                  ? { borderRadius: `${cornerRadius + 2}px` }
+                  : {}),
+              }
+            : undefined
+        }
       />
 
       {/* Core Action Button */}
       <button
         type="button"
         className={`relative inline-flex items-center justify-center gap-2 rounded-xl bg-[#171918] px-5 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#202421] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#625de8] dark:bg-[#111312] dark:hover:bg-[#181b19] ${className}`}
+        style={{
+          ...(cornerRadius !== undefined ? { borderRadius: `${cornerRadius}px` } : {}),
+          ...style,
+        }}
         {...props}
       >
         {icon ?? (
@@ -71,8 +91,8 @@ export function GlowButton({
   );
 }
 
-export function GlowButtonPreview() {
-  return <GlowButton />;
+export function GlowButtonPreview(props: ComponentPreviewProps = {}) {
+  return <GlowButton {...props} />;
 }
 
 export const glowButton: ComponentItem = {

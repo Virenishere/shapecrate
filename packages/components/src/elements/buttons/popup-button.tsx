@@ -1,8 +1,9 @@
 import React from "react";
-import type { ComponentItem } from "../../types";
+import type { ComponentItem, ComponentPreviewProps } from "../../types";
 
 export interface PopoverButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+    ComponentPreviewProps {
   children?: React.ReactNode;
   popoverText?: string;
   badge?: string;
@@ -22,6 +23,9 @@ export function PopoverButton({
   icon,
   statusDot = true,
   className = "",
+  accentColor,
+  cornerRadius,
+  style,
   ...props
 }: PopoverButtonProps) {
   return (
@@ -52,6 +56,11 @@ export function PopoverButton({
         type="button"
         aria-describedby="popover-tooltip"
         className={`inline-flex items-center justify-center gap-2 rounded-xl bg-[#171918] px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-black/15 transition-all hover:bg-[#2b2f2c] hover:shadow-lg active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171918] dark:bg-white dark:text-[#171918] dark:hover:bg-[#f3f4f2] dark:shadow-white/5 dark:focus-visible:outline-white ${className}`}
+        style={{
+          ...(accentColor ? { backgroundColor: accentColor, color: "#ffffff" } : {}),
+          ...(cornerRadius !== undefined ? { borderRadius: `${cornerRadius}px` } : {}),
+          ...style,
+        }}
         {...props}
       >
         {icon ?? (
@@ -78,8 +87,8 @@ export function PopoverButton({
   );
 }
 
-export function PopoverButtonPreview() {
-  return <PopoverButton />;
+export function PopoverButtonPreview(props: ComponentPreviewProps = {}) {
+  return <PopoverButton {...props} />;
 }
 
 // Backward-compatible alias

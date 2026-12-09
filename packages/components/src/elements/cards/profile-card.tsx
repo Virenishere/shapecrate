@@ -1,7 +1,7 @@
 import React from "react";
-import type { ComponentItem } from "../../types";
+import type { ComponentItem, ComponentPreviewProps } from "../../types";
 
-export interface ProfileCardProps {
+export interface ProfileCardProps extends ComponentPreviewProps {
   name?: string;
   role?: string;
   initials?: string;
@@ -15,13 +15,27 @@ export function ProfileCard({
   initials = "AR",
   status = "Available",
   className = "",
+  accentColor,
+  cornerRadius,
 }: ProfileCardProps) {
   return (
     <div
       className={`w-full max-w-[300px] rounded-2xl border border-[#dfe2de] bg-white p-4 shadow-xs transition-all duration-200 hover:border-[#625de8]/40 hover:shadow-md dark:border-[#303531] dark:bg-[#181b19] ${className}`}
+      style={
+        cornerRadius !== undefined ? { borderRadius: `${cornerRadius}px` } : undefined
+      }
     >
       <div className="flex items-center gap-3">
-        <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#625de8] to-[#918df4] text-xs font-bold text-white shadow-xs">
+        <div
+          className="flex size-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#625de8] to-[#918df4] text-xs font-bold text-white shadow-xs"
+          style={
+            accentColor
+              ? {
+                  background: `linear-gradient(135deg, ${accentColor}, color-mix(in srgb, ${accentColor} 65%, #ffffff))`,
+                }
+              : undefined
+          }
+        >
           {initials}
         </div>
         <div className="min-w-0 flex-1">
@@ -58,8 +72,8 @@ export function ProfileCard({
   );
 }
 
-export function ProfileCardPreview() {
-  return <ProfileCard />;
+export function ProfileCardPreview(props: ComponentPreviewProps = {}) {
+  return <ProfileCard {...props} />;
 }
 
 export const profileCard: ComponentItem = {

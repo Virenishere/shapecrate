@@ -1,7 +1,7 @@
 import React from "react";
-import type { ComponentItem } from "../../types";
+import type { ComponentItem, ComponentPreviewProps } from "../../types";
 
-export interface GlassPanelProps {
+export interface GlassPanelProps extends ComponentPreviewProps {
   title?: string;
   subtitle?: string;
   className?: string;
@@ -11,12 +11,19 @@ export function GlassPanel({
   title = "Frosted Glass",
   subtitle = "Backdrop blur with crisp translucent border",
   className = "",
+  accentColor,
+  cornerRadius,
 }: GlassPanelProps) {
   return (
     <div className="relative flex items-center justify-center p-4">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-3 -top-2 size-20 rounded-full bg-[#625de8]/45 blur-xl"
+        style={
+          accentColor
+            ? { backgroundColor: `color-mix(in srgb, ${accentColor} 45%, transparent)` }
+            : undefined
+        }
       />
       <div
         aria-hidden="true"
@@ -24,8 +31,14 @@ export function GlassPanel({
       />
       <div
         className={`relative w-full max-w-[260px] rounded-2xl border border-white/50 bg-white/60 p-4 shadow-lg backdrop-blur-md transition-all duration-200 hover:bg-white/75 dark:border-white/15 dark:bg-white/10 dark:hover:bg-white/15 ${className}`}
+        style={
+          cornerRadius !== undefined ? { borderRadius: `${cornerRadius}px` } : undefined
+        }
       >
-        <div className="text-xs font-semibold uppercase tracking-wider text-[#625de8] dark:text-[#c7f36b]">
+        <div
+          className="text-xs font-semibold uppercase tracking-wider text-[#625de8] dark:text-[#c7f36b]"
+          style={accentColor ? { color: accentColor } : undefined}
+        >
           Glassmorphism
         </div>
         <div className="mt-1 text-sm font-bold text-[#171918] dark:text-[#f5f7f4]">
@@ -39,8 +52,8 @@ export function GlassPanel({
   );
 }
 
-export function GlassPanelPreview() {
-  return <GlassPanel />;
+export function GlassPanelPreview(props: ComponentPreviewProps = {}) {
+  return <GlassPanel {...props} />;
 }
 
 export const glassPanel: ComponentItem = {

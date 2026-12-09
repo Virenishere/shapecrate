@@ -14,12 +14,17 @@ export interface ComponentCode {
   react: string;
 }
 
+export interface ComponentPreviewProps {
+  accentColor?: string;
+  cornerRadius?: number;
+}
+
 export interface ComponentItem {
   id: string;
   title: string;
   category: ComponentCategory;
   description: string;
   tags: string[];
-  component: ComponentType;
+  component: ComponentType<ComponentPreviewProps>;
   code: ComponentCode;
 }
