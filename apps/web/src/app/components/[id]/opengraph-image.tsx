@@ -56,7 +56,8 @@ export default async function Image({
     item?.id === "radial-spotlight" ||
     isMeshOrGlow ||
     item?.id === "sunset-glow" ||
-    item?.id === "prisma-conic";
+    item?.id === "prisma-conic" ||
+    item?.id === "oceanic-mesh";
 
   return new ImageResponse(
     (

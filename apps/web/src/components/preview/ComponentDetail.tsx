@@ -109,6 +109,8 @@ function getGradientCssImage(id: string, accentColor: string): string {
       return `radial-gradient(circle at 20% 25%, color-mix(in srgb, ${accentColor} 50%, transparent) 0%, transparent 48%), radial-gradient(circle at 80% 35%, rgba(251, 146, 60, 0.45) 0%, transparent 48%), radial-gradient(circle at 50% 90%, rgba(250, 204, 21, 0.35) 0%, transparent 52%)`;
     case "prisma-conic":
       return `conic-gradient(from 135deg at 50% 50%, color-mix(in srgb, ${accentColor} 45%, transparent) 0deg, rgba(56, 189, 248, 0.38) 110deg, rgba(199, 243, 107, 0.42) 220deg, color-mix(in srgb, ${accentColor} 45%, transparent) 360deg)`;
+    case "oceanic-mesh":
+      return `radial-gradient(circle at 20% 20%, color-mix(in srgb, ${accentColor} 48%, transparent) 0%, transparent 48%), radial-gradient(circle at 82% 30%, rgba(59, 130, 246, 0.45) 0%, transparent 48%), radial-gradient(circle at 48% 88%, rgba(98, 93, 232, 0.35) 0%, transparent 55%)`;
     case "aurora-gradient":
     default:
       return `radial-gradient(circle at 15% 25%, color-mix(in srgb, ${accentColor} 55%, transparent) 0%, transparent 48%), radial-gradient(circle at 85% 25%, rgba(96, 165, 250, 0.55) 0%, transparent 48%), radial-gradient(circle at 50% 85%, rgba(167, 139, 250, 0.45) 0%, transparent 55%)`;
@@ -141,6 +143,8 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
       ? "#34d399"
       : item?.id === "sunset-glow"
       ? "#fb7185"
+      : item?.id === "oceanic-mesh"
+      ? "#14b8a6"
       : isGlow || isHover || isButton || isCard || isEffect || isFullCanvas
       ? "#625de8"
       : "#625de8";

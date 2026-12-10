@@ -20,6 +20,11 @@ export {
   PrismaConicPreview,
   PrismaConic,
 } from "./elements/gradients/prisma-conic";
+export {
+  oceanicMesh,
+  OceanicMeshPreview,
+  OceanicMesh,
+} from "./elements/gradients/oceanic-mesh";
 export { softGrid, SoftGridPreview, SoftGrid } from "./elements/backgrounds/soft-grid";
 export { dotMatrix, DotMatrixPreview, DotMatrix } from "./elements/backgrounds/dot-matrix";
 export {
@@ -108,6 +113,7 @@ import { auroraGradient } from "./elements/gradients/aurora-gradient";
 import { radialSpotlight } from "./elements/gradients/radial-spotlight";
 import { sunsetGlow } from "./elements/gradients/sunset-glow";
 import { prismaConic } from "./elements/gradients/prisma-conic";
+import { oceanicMesh } from "./elements/gradients/oceanic-mesh";
 import { softGrid } from "./elements/backgrounds/soft-grid";
 import { dotMatrix } from "./elements/backgrounds/dot-matrix";
 import { spotlightGrid } from "./elements/backgrounds/spotlight-grid";
@@ -171,4 +177,5 @@ export const componentsRegistry: ComponentItem[] = [
   radialSpotlight,
   sunsetGlow,
   prismaConic,
+  oceanicMesh,
 ];
