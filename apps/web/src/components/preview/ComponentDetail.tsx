@@ -450,7 +450,32 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
   color: #ffffff;
 }`
       : isButton
-      ? `.${item.id} {
+      ? item.id === "outline-button"
+        ? `.outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: ${cornerRadius}px;
+  border: 1.5px solid ${accentColor};
+  background-color: transparent;
+  color: ${accentColor};
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.outline-btn:hover {
+  background-color: ${accentColor};
+  color: #ffffff;
+}
+
+.outline-btn:active {
+  transform: scale(0.98);
+}`
+        : `.${item.id} {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -808,7 +833,20 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
   </span>
 </button>`
       : isButton
-      ? `<button
+      ? item.id === "outline-button"
+        ? `<!-- HTML + Tailwind CSS -->
+<button
+  type="button"
+  class="group relative inline-flex items-center justify-center gap-2 overflow-hidden border-[1.5px] px-5 py-2.5 text-sm font-semibold transition-all duration-200 hover:text-white active:scale-[0.98]"
+  style="border-radius: ${cornerRadius}px; border-color: ${accentColor}; color: ${accentColor};"
+>
+  <span aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100" style="background-color: ${accentColor};"></span>
+  <span class="relative z-10 transition-colors duration-200 group-hover:text-white">Read documentation</span>
+  <svg class="relative z-10 size-4 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-white" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M5 12h14M12 5l7 7-7 7" />
+  </svg>
+</button>`
+        : `<button
   type="button"
   class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#625de8] px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-[#625de8]/25 transition-all hover:bg-[#524dd4] hover:shadow-lg hover:shadow-[#625de8]/30 active:scale-[0.98]"
   style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: ${cornerRadius}px; background-color: ${accentColor}; padding: 10px 20px; font-size: 14px; font-weight: 600; color: #ffffff; border: none; cursor: pointer; box-shadow: 0 4px 14px 0 color-mix(in srgb, ${accentColor} 25%, transparent); transition: all 0.2s ease;"
