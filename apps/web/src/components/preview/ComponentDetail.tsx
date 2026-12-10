@@ -144,11 +144,14 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
       : isGlow || isHover || isButton || isCard || isEffect || isFullCanvas
       ? "#625de8"
       : "#625de8";
-  const defaultRadius = isButton
-    ? 12
-    : isCard || item?.id === "glass-panel" || item?.id === "gradient-border"
-    ? 16
-    : 24;
+  const defaultRadius =
+    item?.id === "glass-button"
+      ? 24
+      : isButton
+      ? 12
+      : isCard || item?.id === "glass-panel" || item?.id === "gradient-border"
+      ? 16
+      : 24;
 
   const [accentColor, setAccentColor] = useState(defaultColor);
   const [cornerRadius, setCornerRadius] = useState(defaultRadius);
@@ -501,6 +504,38 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
 .tactile-btn:active {
   transform: translateY(2px);
   border-bottom-width: 2px;
+}`
+        : item.id === "glass-button"
+        ? `.glass-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: ${cornerRadius}px;
+  border: 1px solid color-mix(in srgb, ${accentColor} 45%, #dfe2de);
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #171918;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.glass-btn:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  border-color: ${accentColor};
+}
+
+.glass-btn-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: ${accentColor};
+  box-shadow: 0 0 8px ${accentColor};
 }`
         : `.${item.id} {
   display: inline-flex;
@@ -885,6 +920,19 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
     <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
   </svg>
   <span>Launch app</span>
+</button>`
+        : item.id === "glass-button"
+        ? `<!-- HTML + Tailwind CSS -->
+<button
+  type="button"
+  class="group inline-flex items-center justify-center gap-2.5 border bg-white/75 px-5 py-2.5 text-sm font-semibold text-[#171918] shadow-xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:shadow-md active:scale-[0.98] dark:bg-white/10 dark:text-[#f5f7f4]"
+  style="border-radius: ${cornerRadius}px; border-color: color-mix(in srgb, ${accentColor} 45%, transparent);"
+>
+  <span aria-hidden="true" class="size-2 rounded-full transition-transform duration-200 group-hover:scale-125" style="background-color: ${accentColor}; box-shadow: 0 0 8px ${accentColor};"></span>
+  <span>Explore v2.0</span>
+  <svg class="size-3.5 text-[#555a57] transition-transform duration-200 group-hover:translate-x-0.5 dark:text-[#b6bcb8]" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="m9 18 6-6-6-6" />
+  </svg>
 </button>`
         : `<button
   type="button"
