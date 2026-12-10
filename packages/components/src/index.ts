@@ -98,6 +98,11 @@ export {
   GlassButtonPreview,
   GlassButton,
 } from "./elements/buttons/glass-button";
+export {
+  splitButton,
+  SplitButtonPreview,
+  SplitButton,
+} from "./elements/buttons/split-button";
 
 import { auroraGradient } from "./elements/gradients/aurora-gradient";
 import { radialSpotlight } from "./elements/gradients/radial-spotlight";
@@ -130,6 +135,7 @@ import { hoverButton } from "./elements/buttons/hover-button";
 import { outlineButton } from "./elements/buttons/outline-button";
 import { tactileButton } from "./elements/buttons/tactile-button";
 import { glassButton } from "./elements/buttons/glass-button";
+import { splitButton } from "./elements/buttons/split-button";
 import type { ComponentItem } from "./types";
 
 export const componentsRegistry: ComponentItem[] = [
@@ -141,6 +147,7 @@ export const componentsRegistry: ComponentItem[] = [
   outlineButton,
   tactileButton,
   glassButton,
+  splitButton,
   softGrid,
   dotMatrix,
   spotlightGrid,

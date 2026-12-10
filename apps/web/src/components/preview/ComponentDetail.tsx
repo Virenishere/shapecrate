@@ -537,6 +537,43 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
   background-color: ${accentColor};
   box-shadow: 0 0 8px ${accentColor};
 }`
+        : item.id === "split-button"
+        ? `.split-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: ${cornerRadius}px;
+  border: 1px solid color-mix(in srgb, ${accentColor} 40%, #dfe2de);
+  background-color: #ffffff;
+  color: #171918;
+  padding: 8px 10px 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.split-btn:hover {
+  border-color: ${accentColor};
+  box-shadow: 0 4px 12px rgba(23, 25, 24, 0.08);
+}
+
+.split-btn-divider {
+  width: 1px;
+  height: 16px;
+  background-color: #dfe2de;
+}
+
+.split-btn-badge {
+  border-radius: ${Math.max(cornerRadius - 4, 4)}px;
+  background-color: ${accentColor};
+  color: #ffffff;
+  padding: 2px 8px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+}`
         : `.${item.id} {
   display: inline-flex;
   align-items: center;
@@ -933,6 +970,19 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
   <svg class="size-3.5 text-[#555a57] transition-transform duration-200 group-hover:translate-x-0.5 dark:text-[#b6bcb8]" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="m9 18 6-6-6-6" />
   </svg>
+</button>`
+        : item.id === "split-button"
+        ? `<!-- HTML + Tailwind CSS -->
+<button
+  type="button"
+  class="group inline-flex items-center justify-center gap-3 border bg-white py-2 pl-4 pr-2.5 text-sm font-semibold text-[#171918] shadow-xs transition-all duration-200 hover:shadow-md active:scale-[0.98] dark:bg-[#181b19] dark:text-[#f5f7f4]"
+  style="border-radius: ${cornerRadius}px; border-color: color-mix(in srgb, ${accentColor} 40%, transparent);"
+>
+  <span>Quick search</span>
+  <span aria-hidden="true" class="h-4 w-px bg-[#dfe2de] dark:bg-[#303531]"></span>
+  <span class="rounded-lg px-2 py-0.5 font-mono text-xs font-semibold text-white transition-transform duration-200 group-hover:scale-105" style="background-color: ${accentColor};">
+    ⌘K
+  </span>
 </button>`
         : `<button
   type="button"

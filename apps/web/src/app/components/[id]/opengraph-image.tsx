@@ -271,6 +271,8 @@ export default async function Image({
                     ? "Launch app"
                     : item?.id === "glass-button"
                     ? "Explore v2.0"
+                    : item?.id === "split-button"
+                    ? "Quick search"
                     : "Start building"}
                 </span>
                 <span style={{ fontSize: "18px" }}>→</span>
