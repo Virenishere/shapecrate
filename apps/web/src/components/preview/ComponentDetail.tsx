@@ -475,6 +475,33 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
 .outline-btn:active {
   transform: scale(0.98);
 }`
+        : item.id === "tactile-button"
+        ? `.tactile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: ${cornerRadius}px;
+  background-color: ${accentColor};
+  border: 1px solid color-mix(in srgb, ${accentColor} 80%, #000000);
+  border-bottom: 4px solid color-mix(in srgb, ${accentColor} 68%, #000000);
+  color: #ffffff;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 14px color-mix(in srgb, ${accentColor} 25%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: all 0.15s ease;
+}
+
+.tactile-btn:hover {
+  filter: brightness(1.06);
+}
+
+.tactile-btn:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}`
         : `.${item.id} {
   display: inline-flex;
   align-items: center;
@@ -845,6 +872,19 @@ export function ComponentDetail({ id, item: propItem, onBack }: ComponentDetailP
   <svg class="relative z-10 size-4 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-white" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M5 12h14M12 5l7 7-7 7" />
   </svg>
+</button>`
+        : item.id === "tactile-button"
+        ? `<!-- HTML + Tailwind CSS -->
+<button
+  type="button"
+  class="inline-flex items-center justify-center gap-2 border border-b-4 px-5 py-2.5 text-sm font-semibold text-white transition-all duration-150 hover:brightness-105 active:translate-y-[2px] active:border-b-2"
+  style="border-radius: ${cornerRadius}px; background-color: ${accentColor}; border-color: color-mix(in srgb, ${accentColor} 80%, #000000); border-bottom-color: color-mix(in srgb, ${accentColor} 68%, #000000); box-shadow: 0 6px 14px color-mix(in srgb, ${accentColor} 25%, transparent), inset 0 1px 0 rgba(255,255,255,0.2);"
+>
+  <svg class="size-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+    <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+  </svg>
+  <span>Launch app</span>
 </button>`
         : `<button
   type="button"

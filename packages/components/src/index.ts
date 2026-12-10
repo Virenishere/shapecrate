@@ -88,6 +88,11 @@ export {
   OutlineButtonPreview,
   OutlineButton,
 } from "./elements/buttons/outline-button";
+export {
+  tactileButton,
+  TactileButtonPreview,
+  TactileButton,
+} from "./elements/buttons/tactile-button";
 
 import { auroraGradient } from "./elements/gradients/aurora-gradient";
 import { radialSpotlight } from "./elements/gradients/radial-spotlight";
@@ -118,6 +123,7 @@ import { shimmerButton } from "./elements/buttons/shimmer-button";
 import { glowButton } from "./elements/buttons/glow-button";
 import { hoverButton } from "./elements/buttons/hover-button";
 import { outlineButton } from "./elements/buttons/outline-button";
+import { tactileButton } from "./elements/buttons/tactile-button";
 import type { ComponentItem } from "./types";
 
 export const componentsRegistry: ComponentItem[] = [
@@ -127,6 +133,7 @@ export const componentsRegistry: ComponentItem[] = [
   glowButton,
   hoverButton,
   outlineButton,
+  tactileButton,
   softGrid,
   dotMatrix,
   spotlightGrid,
