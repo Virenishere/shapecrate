@@ -19,7 +19,7 @@ export function GlassButton({
   return (
     <button
       type="button"
-      className={`group inline-flex items-center justify-center gap-2.5 rounded-full border border-[#dfe2de] bg-white/75 px-5 py-2.5 text-sm font-semibold text-[#171918] shadow-xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#625de8]/45 hover:bg-white hover:shadow-md active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#625de8] dark:border-white/15 dark:bg-white/10 dark:text-[#f5f7f4] dark:hover:border-white/30 dark:hover:bg-white/15 ${className}`}
+      className={`group inline-flex items-center justify-center gap-2.5 rounded-full border border-[#dfe2de] bg-white/75 px-5 py-2.5 text-sm font-semibold text-[#171918] shadow-xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#625de8]/45  hover:shadow-md active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#625de8] dark:border-white/15 dark:bg-white/10 dark:text-[#f5f7f4] dark:hover:border-white/30 dark:hover:bg-white/15 ${className}`}
       style={{
         ...(accentColor
           ? { borderColor: `color-mix(in srgb, ${accentColor} 45%, transparent)` }
